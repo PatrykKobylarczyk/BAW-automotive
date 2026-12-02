@@ -80,7 +80,10 @@ export const offroadFeatures = [
 /** A gallery photo: just a path, or a path with a caption and the version it shows (one filter per version). */
 export type GalleryImage = string | { src: string; label?: string; tag?: string };
 
-const g212 = (tag: string, list: [string, string][]): GalleryImage[] => list.map(([n, label]) => ({ src: `/gallery/212/${n}.webp`, label, tag }));
+// Gallery images cut out of their background (public/cutouts/galeria, scripts/wytnij-galerie.py): studio photos
+// lose their off-white background, renders get the holes in their tyres filled, so all sit on pure white
+const g212 = (tag: string, list: [string, string][]): GalleryImage[] =>
+  list.map(([n, label]) => ({ src: `/cutouts/galeria/212/${n}.webp`, label, tag }));
 
 export const gallery212: GalleryImage[] = [
   ...g212("T01 SUV", [
@@ -112,12 +115,12 @@ export const miniTruckVersions = [
 ];
 
 export const miniTruckGallery = [1, 10, 6, 7, 12, 11, 3, 2, 8, 5, 9].map(
-  (n) => `/gallery/mini-truck/plener/${n}.webp`,
+  (n) => `/cutouts/galeria/mini-truck/${n}.webp`,
 );
 
-// Studio renders on a white background, a few per body type (model page gallery, one filter per body type)
+// Studio photos cut out of their background onto transparency (public/cutouts/galeria), a few per body type (model page gallery, one filter per body type)
 const gLT = (tag: string, list: [string, string][]): GalleryImage[] =>
-  list.map(([n, label]) => ({ src: `/gallery/light-truck/${n}.webp`, label, tag }));
+  list.map(([n, label]) => ({ src: `/cutouts/galeria/light-truck/${n}.webp`, label, tag }));
 
 export const lightTruckGallery: GalleryImage[] = [
   ...gLT("Skrzynia", [

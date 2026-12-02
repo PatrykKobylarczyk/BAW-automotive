@@ -22,7 +22,7 @@ export default function Page() {
         title="Dwie wersje, zero emisji."
         lead="Box i Cargo z tym samym napędem elektrycznym. Ceny według cennika importera."
       />
-      <ModelGallery title="Mini Truck z każdej strony" alt="BAW Mini Truck" images={miniTruckGallery} />
+      <ModelGallery title="Mini Truck z każdej strony" alt="BAW Mini Truck" images={miniTruckGallery} fit="contain" />
       <Highlights model={model} />
       <SpecTable model={model} />
       <Faq items={model.faq} title="BAW Mini Truck — pytania i odpowiedzi" />
