@@ -206,7 +206,6 @@ export default function Lineup() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [centerReq]);
 
-  const groupRows = priceList.filter((r) => filter === "all" || groupOf(r) === filter);
   const activeRows = rowsOf(active);
   const activeModel = modelOf(active.group);
 
@@ -468,50 +467,65 @@ export default function Lineup() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Every version with its price, so nothing is hidden behind a hover */}
-        <div className="mt-8">
-          <h3 className="mb-3 text-xs font-semibold tracking-[0.2em] text-white/50 uppercase">Wszystkie wersje i ceny</h3>
-          <motion.ul layout className="flex flex-wrap gap-2">
-            <AnimatePresence initial={false}>
-              {groupRows.map((r) => {
-                const v = lineup.find((x) => x.img === r.img && x.versions.includes(r.version));
-                const on = v?.id === activeId;
-                return (
-                  <motion.li
-                    layout
-                    key={r.model + r.version}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <button
-                      type="button"
-                      disabled={!v}
-                      onClick={() => v && pick(v.id)}
-                      onMouseEnter={() => v && setActiveId(v.id)}
-                      className={`flex flex-wrap items-baseline gap-x-2 rounded-full border px-4 py-2 text-left text-[13px] transition ${
-                        on ? "border-brand bg-brand/20" : "border-white/10 hover:border-white/30"
-                      } ${v ? "" : "cursor-default"}`}
-                    >
-                      <span className="font-semibold">
-                        {r.model.replace(/ \(.*\)/, "")} {r.version.replace(/ \(.*\)/, "")}
-                      </span>
-                      <span className="whitespace-nowrap text-white/60">
-                        {zl(r.gross ?? r.net)} zł {r.gross ? "brutto" : "netto"}
-                      </span>
-                      {!v && <span className="text-[11px] text-soon">zdjęcie wkrótce</span>}
-                    </button>
-                  </motion.li>
-                );
-              })}
-            </AnimatePresence>
-          </motion.ul>
+        {/* Price list of the whole range, one column per model: every version and price is plain text on the page */}
+        <div className="mt-12 md:mt-14">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h3 className="font-display text-xl font-bold md:text-2xl">Cennik gamy BAW</h3>
+            <span className="text-[13px] text-muted">Ceny katalogowe, {priceList.length} wersji</span>
+          </div>
+          <div className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-3">
+            {models.map((m) => {
+              const rows = priceList.filter((r) => groupOf(r) === m.slug);
+              const dim = filter !== "all" && filter !== m.slug;
+              return (
+                <section
+                  key={m.slug}
+                  aria-label={`Ceny ${m.short}`}
+                  className={`bg-ink-2 p-5 transition-opacity duration-500 md:p-7 ${dim ? "opacity-35 hover:opacity-80" : ""}`}
+                >
+                  <span className="text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">{m.category}</span>
+                  <h4 className="mt-1 font-display text-lg font-bold">
+                    <Link href={`/modele/${m.slug}`} className="transition hover:text-brand-hover">
+                      {m.short}
+                    </Link>
+                  </h4>
+                  <ul className="mt-3 space-y-0.5 md:mt-4">
+                    {rows.map((r) => {
+                      const v = lineup.find((x) => x.img === r.img && x.versions.includes(r.version));
+                      const on = v?.id === activeId;
+                      // 212 has two model lines (T01, Mavero), so its rows keep the line name
+                      const label = `${m.slug === "baw-212" ? r.model.replace(/^212 /, "") + " " : ""}${r.version.replace(/ \(.*\)/, "")}`;
+                      return (
+                        <li key={r.model + r.version}>
+                          <button
+                            type="button"
+                            disabled={!v}
+                            onClick={() => v && pick(v.id)}
+                            onMouseEnter={() => v && setActiveId(v.id)}
+                            className={`-mx-3 flex w-[calc(100%+1.5rem)] items-baseline gap-2 rounded-xl px-3 py-2 text-left text-[14px] transition ${
+                              on ? "bg-brand/20" : v ? "hover:bg-white/[0.04]" : "cursor-default"
+                            }`}
+                          >
+                            <span className="min-w-0 font-medium">{label}</span>
+                            <span aria-hidden className="mb-1 min-w-4 flex-1 border-b border-dotted border-white/20" />
+                            <span className="text-right whitespace-nowrap">
+                              <b className="font-semibold">{zl(r.gross ?? r.net)} zł</b>{" "}
+                              <span className="text-[12px] text-muted">{r.gross ? "brutto" : "netto"}</span>
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
           <Link
             href="/cennik"
-            className="group mt-8 inline-flex items-center gap-2 font-semibold text-white/85 transition hover:text-white"
+            className="group mt-6 inline-flex items-center gap-2 font-semibold text-white/85 transition hover:text-white"
           >
-            Pełny cennik, wersje i finansowanie
+            Pełny cennik i finansowanie
             <ArrowRight className="size-4 text-brand transition group-hover:translate-x-1" />
           </Link>
         </div>
