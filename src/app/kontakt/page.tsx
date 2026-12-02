@@ -4,12 +4,17 @@ import Link from "next/link";
 import { Breadcrumbs, Section } from "@/components/PageParts";
 import { crumbsOverlay } from "@/lib/styles";
 import { pageMetadata } from "@/lib/seo";
+import { fin } from "@/lib/features";
 
 export const metadata: Metadata = pageMetadata("contact");
 
 const topics = [
   { title: "Jazda próbna", text: "Sprawdź BAW 212 T01 w terenie albo Mini Trucka na miejskiej trasie.", href: "/modele/baw-212" },
-  { title: "Oferta dla firm i leasing", text: "Ceny brutto i netto wszystkich wersji, finansowanie dla flot.", href: "/cennik" },
+  {
+    title: fin("Oferta dla firm i leasing", "Oferta dla firm"),
+    text: fin("Ceny brutto i netto wszystkich wersji, finansowanie dla flot.", "Ceny brutto i netto wszystkich wersji, oferta dla flot."),
+    href: "/cennik",
+  },
   { title: "Współpraca dealerska", text: "Dołącz do sieci salonów i serwisów BAW w Polsce.", href: "/zostan-dealerem" },
 ];
 

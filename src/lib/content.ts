@@ -1,3 +1,4 @@
+import { fin, SHOW_FINANCING } from "./features";
 
 // Video and photos from the previous WordPress site (the importer's own material), hosted here since the switch.
 // The hero film is only 854×480: swap in a 1080p or 4K master when the importer has one.
@@ -481,7 +482,8 @@ export const models = [
     faq: [
       {
         q: "Ile kosztuje BAW 212 T01 w Polsce?",
-        a: "BAW 212 T01 z silnikiem Diesla kosztuje od 174 500 zł brutto (141 869,92 zł netto). O finansowanie i leasing dla firm zapytaj dealera.",
+        a: "BAW 212 T01 z silnikiem Diesla kosztuje od 174 500 zł brutto (141 869,92 zł netto)." +
+          fin(" O finansowanie i leasing dla firm zapytaj dealera.", " O ofertę dla firm zapytaj dealera."),
       },
       {
         q: "Jaki napęd ma BAW 212?",
@@ -620,10 +622,14 @@ export const models = [
         q: "Czy Mini Truck nadaje się do pracy zimą?",
         a: "Tak. Dostępny jest pakiet zimowy z lampą LED, pługiem śnieżnym, posypywarką soli i łańcuchami śniegowymi za 9 900 zł brutto.",
       },
-      {
-        q: "Czy BAW Mini Truck można wziąć w leasing?",
-        a: "Tak. Zapytaj dealera o finansowanie i leasing dla firm przez formularz kontaktowy.",
-      },
+      ...(SHOW_FINANCING
+        ? [
+            {
+              q: "Czy BAW Mini Truck można wziąć w leasing?",
+              a: "Tak. Zapytaj dealera o finansowanie i leasing dla firm przez formularz kontaktowy.",
+            },
+          ]
+        : []),
     ],
   },
 ] as const;

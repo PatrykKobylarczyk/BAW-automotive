@@ -10,6 +10,7 @@ import { LeadForm } from "./LeadForm";
 import { Logo } from "./Navbar";
 import { pageTitle, pageTop } from "@/lib/styles";
 import { Eyebrow, MagneticButton, Reveal, SplitText } from "./ui";
+import { fin } from "@/lib/features";
 
 const zl = (n: number) =>
   n.toLocaleString("pl-PL", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/\u00a0| /g, "\u00a0");
@@ -118,7 +119,9 @@ export function Pricing({
             />
           </div>
           <Reveal delay={0.2}>
-            <p className="max-w-[36ch] text-muted">Ceny brutto zawierają 23% VAT. Zapytaj dealera o finansowanie i leasing dla firm.</p>
+            <p className="max-w-[36ch] text-muted">
+              Ceny brutto zawierają 23% VAT.{fin(" Zapytaj dealera o finansowanie i leasing dla firm.", " Netto dla firm podajemy przy każdej cenie.")}
+            </p>
           </Reveal>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -129,7 +132,7 @@ export function Pricing({
         {moreHref && (
           <Reveal delay={0.1} className="mt-10">
             <Link href={moreHref} className="group inline-flex items-center gap-2 font-semibold text-white/85 transition hover:text-white">
-              Pełny cennik, wersje i finansowanie
+              {fin("Pełny cennik, wersje i finansowanie", "Pełny cennik i wersje")}
               <ArrowRight className="size-4 text-brand transition group-hover:translate-x-1" />
             </Link>
           </Reveal>

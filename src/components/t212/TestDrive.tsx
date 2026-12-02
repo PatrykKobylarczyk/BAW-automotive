@@ -8,16 +8,20 @@ import { sendLead, type LeadState } from "@/app/actions";
 import { readAttribution, rememberAttribution } from "@/components/LeadForm";
 import { company, ownership } from "@/lib/content212";
 import { Eyebrow, Reveal, SplitText, Trail, ease } from "./ui";
+import { fin, withoutFinancing } from "@/lib/features";
 
 const steps = ["Cel", "Termin", "Kontakt"] as const;
-const purposes = ["Jazda próbna", "Oferta i finansowanie", "Flota firmowa", "Akcesoria terenowe"];
+const purposes = ["Jazda próbna", fin("Oferta i finansowanie", "Oferta cenowa"), "Flota firmowa", "Akcesoria terenowe"];
 const slots = ["Ten tydzień", "Przyszły tydzień", "Weekend", "Zadzwońcie do mnie"];
 
 export function Ownership() {
+  const items = withoutFinancing(ownership);
   return (
     <section className="bg-deep px-5 pb-8 md:px-8">
-      <div className="mx-auto grid max-w-[1320px] gap-px overflow-hidden rounded-3xl border border-bone/10 bg-bone/10 sm:grid-cols-2 lg:grid-cols-4">
-        {ownership.map((o, i) => (
+      <div
+        className={`mx-auto grid max-w-[1320px] gap-px overflow-hidden rounded-3xl border border-bone/10 bg-bone/10 sm:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}
+      >
+        {items.map((o, i) => (
           <Reveal key={o.title} delay={i * 0.06} className="bg-deep p-7 md:p-8">
             <Check className="size-5 text-lime" />
             <h3 className="mt-6 font-display text-lg font-extrabold">{o.title}</h3>
