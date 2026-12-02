@@ -5,10 +5,11 @@ import { Breadcrumbs, Faq, Section } from "@/components/PageParts";
 import { grossOf, netOf, priceList, versionOf } from "@/lib/content";
 import { crumbsOverlay } from "@/lib/styles";
 import { pageMetadata } from "@/lib/seo";
+import { fin, withoutFinancing } from "@/lib/features";
 
 export const metadata: Metadata = pageMetadata("pricing");
 
-const faq = [
+const faq = withoutFinancing<{ q: string; a: string; financing?: boolean }>([
   {
     q: "Czy ceny samochodów BAW zawierają VAT?",
     a: "Tak. Ceny podane w cenniku to ceny brutto z 23% VAT. Obok każdej ceny podajemy też kwotę netto dla firm.",
@@ -16,12 +17,13 @@ const faq = [
   {
     q: "Czy samochody BAW można kupić w leasingu?",
     a: "Tak. Zapytaj dealera o finansowanie i leasing dla firm. Przygotujemy ofertę dla wybranego modelu.",
+    financing: true,
   },
   {
     q: "Który samochód BAW jest najtańszy?",
     a: "Najtańszy jest elektryczny BAW Mini Truck, od 64 900 zł brutto (52 764,23 zł netto).",
   },
-];
+]);
 
 const zl = (n: number) =>
   n.toLocaleString("pl-PL", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/\u00a0| /g, "\u00a0");
@@ -70,8 +72,8 @@ export default function Page() {
           Kodeksu cywilnego.
         </p>
       </Section>
-      <Faq items={faq} title="Ceny i finansowanie — pytania" />
-      <Contact title="Poproś o ofertę lub leasing." />
+      <Faq items={faq} title={fin("Ceny i finansowanie — pytania", "Ceny — pytania")} />
+      <Contact title={fin("Poproś o ofertę lub leasing.", "Poproś o ofertę.")} />
     </main>
   );
 }

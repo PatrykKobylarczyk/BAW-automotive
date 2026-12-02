@@ -191,7 +191,7 @@ export const ownership = [
   { title: "Jazda próbna", text: "Umów termin i sprawdź T01 na asfalcie i w terenie." },
   { title: "Autoryzowany serwis", text: "Przeglądy i naprawy u dealera, części oryginalne na miejscu." },
   { title: "Akcesoria terenowe", text: "Snorkel, wyciągarka, bagażnik dachowy i zawieszenie." },
-  { title: "Finansowanie", text: "Leasing i kredyt dla firm oraz klientów indywidualnych." },
+  { title: "Finansowanie", text: "Leasing i kredyt dla firm oraz klientów indywidualnych.", financing: true },
 ];
 
 export const company = { ...bawCompany, brand: "BAW Automotive Polska" };
