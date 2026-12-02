@@ -80,7 +80,11 @@ export const offroadFeatures = [
 /** A gallery photo: just a path, or a path with a caption and the version it shows (one filter per version). */
 export type GalleryImage = string | { src: string; label?: string; tag?: string };
 
-const g212 = (tag: string, list: [string, string][]): GalleryImage[] => list.map(([n, label]) => ({ src: `/gallery/212/${n}.webp`, label, tag }));
+// Our studio photos are cut out of their off-white background (public/cutouts/galeria) so they sit on the gallery's
+// pure white; the renders in public/gallery/212 already have a transparent background
+const cut212 = new Set(["pickup-grafit-przod", "pickup-grafit-przod-wyciagarka", "pickup-grafit-tyl", "t01-bialy-przod-1", "t01-bialy-przod-2", "t01-bialy-tyl-1", "t01-bialy-tyl-2", "t01-czarny-przod"]);
+const g212 = (tag: string, list: [string, string][]): GalleryImage[] =>
+  list.map(([n, label]) => ({ src: cut212.has(n) ? `/cutouts/galeria/212/${n}.webp` : `/gallery/212/${n}.webp`, label, tag }));
 
 export const gallery212: GalleryImage[] = [
   ...g212("T01 SUV", [
@@ -112,12 +116,12 @@ export const miniTruckVersions = [
 ];
 
 export const miniTruckGallery = [1, 10, 6, 7, 12, 11, 3, 2, 8, 5, 9].map(
-  (n) => `/gallery/mini-truck/plener/${n}.webp`,
+  (n) => `/cutouts/galeria/mini-truck/${n}.webp`,
 );
 
-// Studio renders on a white background, a few per body type (model page gallery, one filter per body type)
+// Studio photos cut out of their background onto transparency (public/cutouts/galeria), a few per body type (model page gallery, one filter per body type)
 const gLT = (tag: string, list: [string, string][]): GalleryImage[] =>
-  list.map(([n, label]) => ({ src: `/gallery/light-truck/${n}.webp`, label, tag }));
+  list.map(([n, label]) => ({ src: `/cutouts/galeria/light-truck/${n}.webp`, label, tag }));
 
 export const lightTruckGallery: GalleryImage[] = [
   ...gLT("Skrzynia", [
