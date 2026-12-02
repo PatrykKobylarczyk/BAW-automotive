@@ -36,3 +36,11 @@ gallery/mini-truck/plener/2.webp cutouts/galeria/mini-truck/2.webp
 gallery/mini-truck/plener/8.webp cutouts/galeria/mini-truck/8.webp
 gallery/mini-truck/plener/5.webp cutouts/galeria/mini-truck/5.webp
 gallery/mini-truck/plener/9.webp cutouts/galeria/mini-truck/9.webp
+gallery/212/34-front.webp cutouts/galeria/212/34-front.webp
+gallery/212/side.webp cutouts/galeria/212/side.webp
+gallery/212/34-rear.webp cutouts/galeria/212/34-rear.webp
+gallery/212/front.webp cutouts/galeria/212/front.webp
+gallery/212/paint-white.webp cutouts/galeria/212/paint-white.webp
+gallery/212/paint-graphite.webp cutouts/galeria/212/paint-graphite.webp
+gallery/212/paint-black.webp cutouts/galeria/212/paint-black.webp
+gallery/212/top.webp cutouts/galeria/212/top.webp
