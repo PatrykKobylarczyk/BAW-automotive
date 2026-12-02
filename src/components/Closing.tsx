@@ -46,29 +46,29 @@ function PriceCard({ p, i, as: H = "h3" }: { p: (typeof priceList)[number]; i: n
           ry.set(0);
         }}
         style={{ rotateX: rx, rotateY: ry }}
-        className={`relative flex h-full flex-col overflow-hidden rounded-3xl border p-6 transition-colors ${
+        className={`relative flex h-full flex-col overflow-hidden rounded-3xl border p-6 transition-colors md:p-8 ${
           p.featured ? "border-brand/60 bg-brand-dark/25" : "border-white/10 bg-ink hover:border-white/25"
         }`}
       >
         <motion.div style={{ background: glare }} className="pointer-events-none absolute inset-0" />
         {p.featured && (
-          <span className="absolute top-4 right-4 z-10 rounded-full bg-brand px-3 py-1 text-[10px] font-bold tracking-widest uppercase">
+          <span className="absolute top-5 right-5 z-10 rounded-full bg-brand px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
             Flagowy
           </span>
         )}
-        <div className="relative mb-5 aspect-[16/10]">
+        <div className="relative mb-6 aspect-[16/10]">
           <div className="absolute inset-x-4 bottom-0 h-1/3 rounded-full bg-white/10 blur-2xl" />
           {p.img ? (
-            <Image src={p.img} alt={`BAW ${p.model} ${p.version}`} fill sizes="(max-width:640px) 90vw, (max-width:1024px) 45vw, 240px" className="object-contain" />
+            <Image src={p.img} alt={`BAW ${p.model} ${p.version}`} fill sizes="(max-width:640px) 90vw, (max-width:1024px) 45vw, 400px" className="object-contain" />
           ) : (
             <div className="absolute inset-0 grid place-items-center rounded-2xl border border-dashed border-white/15 text-center">
-              <span className="font-display text-2xl font-extrabold text-white/15">{p.model}</span>
+              <span className="font-display text-3xl font-extrabold text-white/15">{p.model}</span>
               <span className="absolute bottom-3 text-[11px] font-medium tracking-wider text-muted uppercase">Zdjęcie wkrótce</span>
             </div>
           )}
         </div>
-        <span className="text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">{p.fuel}</span>
-        <H className="mt-1.5 mb-6 text-lg leading-tight font-semibold">
+        <span className="text-xs font-semibold tracking-[0.15em] text-brand uppercase">{p.fuel}</span>
+        <H className="mt-2 mb-8 text-2xl leading-tight font-semibold">
           {p.href ? (
             <Link href={p.href} className="after:absolute after:inset-0">
               BAW {p.model}
@@ -76,15 +76,15 @@ function PriceCard({ p, i, as: H = "h3" }: { p: (typeof priceList)[number]; i: n
           ) : (
             <>BAW {p.model}</>
           )}
-          <span className="mt-1 block text-[15px] font-normal text-white/70">{p.version}</span>
+          <span className="mt-1.5 block text-[17px] font-normal text-white/70">{p.version}</span>
         </H>
         {/* The big price is the one the importer gave (gross for some versions, net for others); the other one
             is worked out with 23% VAT */}
         <div className="mt-auto">
-          <div className="font-display text-2xl font-bold whitespace-nowrap">
-            {zl(p.gross ?? p.net)} zł <span className="font-sans text-sm font-medium text-white/60">{p.gross ? "brutto" : "netto"}</span>
+          <div className="font-display text-3xl font-bold whitespace-nowrap">
+            {zl(p.gross ?? p.net)} zł <span className="font-sans text-base font-medium text-white/60">{p.gross ? "brutto" : "netto"}</span>
           </div>
-          <div className="text-[13px] text-muted">
+          <div className="mt-1 text-[15px] text-muted">
             {p.gross ? `${zl(netOf(p))} zł netto` : `${zl(grossOf(p))} zł brutto`}
           </div>
         </div>
@@ -121,9 +121,9 @@ export function Pricing({
             <p className="max-w-[36ch] text-muted">Ceny brutto zawierają 23% VAT. Zapytaj dealera o finansowanie i leasing dla firm.</p>
           </Reveal>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {priceList.map((p, i) => (
-            <PriceCard key={p.model + p.version} p={p} i={i % 5} as={headingAs === "h1" ? "h2" : "h3"} />
+            <PriceCard key={p.model + p.version} p={p} i={i % 3} as={headingAs === "h1" ? "h2" : "h3"} />
           ))}
         </div>
         {moreHref && (
