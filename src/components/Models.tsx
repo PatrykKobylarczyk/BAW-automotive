@@ -336,7 +336,7 @@ export function MiniTruck({ headingAs = "h2", detailsHref }: SectionProps) {
             </Reveal>
           </div>
           {/* Our photos of both versions, cut out of the background, switched like on the Light Truck */}
-          <div className="lg:order-first">
+          <div>
             <div className="relative aspect-[4/3]">
               <div className="absolute top-[60%] left-1/2 h-1/3 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/35 blur-[70px]" />
               <div className="absolute top-2 left-2 z-10 rounded-full bg-brand px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
