@@ -125,7 +125,7 @@ export function Offroad212({ headingAs = "h2", detailsHref }: SectionProps) {
   // the car is fully on screen — on mobile the stacked section is much taller than the car
   const carBox = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: carBox, offset: ["start end", "end end"] });
-  const carX = useTransform(scrollYProgress, [0, 1], ["-25%", "0%"]);
+  const carX = useTransform(scrollYProgress, [0, 1], ["25%", "0%"]);
 
   return (
     <section ref={ref} id="modele" className={`relative overflow-hidden ${modelSection(headingAs)}`}>
@@ -136,7 +136,7 @@ export function Offroad212({ headingAs = "h2", detailsHref }: SectionProps) {
         212 OFF-ROAD
       </motion.div>
 
-      <div className={`relative mx-auto grid max-w-[1280px] gap-14 px-5 md:px-8 lg:grid-cols-[1.15fr_1fr] ${modelGrid(headingAs)}`}>
+      <div className={`relative mx-auto grid max-w-[1280px] gap-14 px-5 md:px-8 lg:grid-cols-[1fr_1.15fr] ${modelGrid(headingAs)}`}>
         <div>
           {/* View switch in its own row above the car, so neither it nor the hint ever covers the photo */}
           <div className="relative z-10 mb-6 flex min-h-11 flex-wrap items-center justify-between gap-3 md:mb-8">
@@ -261,7 +261,8 @@ export function Offroad212({ headingAs = "h2", detailsHref }: SectionProps) {
           </div>
         </div>
 
-        <div className={headingAs === "h1" ? "order-first lg:order-none" : undefined}>
+        {/* Text first, car on the right, like on the Light Truck */}
+        <div className="order-first">
           <Reveal>
             <Eyebrow>SUV terenowy</Eyebrow>
           </Reveal>
@@ -335,7 +336,7 @@ export function MiniTruck({ headingAs = "h2", detailsHref }: SectionProps) {
             </Reveal>
           </div>
           {/* Our photos of both versions, cut out of the background, switched like on the Light Truck */}
-          <div className="lg:order-first">
+          <div>
             <div className="relative aspect-[4/3]">
               <div className="absolute top-[60%] left-1/2 h-1/3 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/35 blur-[70px]" />
               <div className="absolute top-2 left-2 z-10 rounded-full bg-brand px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
