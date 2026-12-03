@@ -252,7 +252,7 @@ export const lineupSpecs: Record<(typeof lineup)[number]["group"], { value: stri
   ],
   "baw-mini-truck": [
     { value: "100% EV", label: "zero emisji w mieście" },
-    { value: "150 km", label: "zasięgu (min.)" },
+    { value: "do 150 km", label: "zasięgu" },
     { value: "3,8 m", label: "długości, parkuje wszędzie" },
   ],
 };
@@ -399,7 +399,7 @@ export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-tru
       price: { model: "Mini Truck EV", version: "Box" },
       img: "/cutouts/kafelki/mini-box.webp",
       lead: "Kompaktowy elektryczny dostawczak do dostaw ostatniej mili i stałych tras po mieście.",
-      points: ["Bateria LiFePO4 15,4 kWh", "Zasięg min. 150 km", "Silnik 30 kW, 110 Nm"],
+      points: ["Bateria LiFePO4 15,4 kWh", "Zasięg do 150 km", "Silnik 30 kW, 110 Nm"],
     },
     {
       id: "cargo",
@@ -410,7 +410,7 @@ export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-tru
       price: { model: "Mini Truck EV", version: "Cargo" },
       img: "/cutouts/kafelki/mini-cargo.webp",
       lead: "Druga wersja zabudowy Mini Trucka, z tym samym napędem elektrycznym.",
-      points: ["Bateria LiFePO4 15,4 kWh", "Zasięg min. 150 km", "Silnik 30 kW, 110 Nm"],
+      points: ["Bateria LiFePO4 15,4 kWh", "Zasięg do 150 km", "Silnik 30 kW, 110 Nm"],
     },
   ],
 };
@@ -584,7 +584,7 @@ export const models = [
     ],
     specs: [
       { label: "Bateria", value: "LiFePO4, 15,4 kWh, szczelność IP67" },
-      { label: "Zasięg", value: "min. 150 km" },
+      { label: "Zasięg", value: "do 150 km" },
       { label: "Moc silnika", value: "30 kW" },
       { label: "Maksymalny moment obrotowy", value: "110 Nm" },
       { label: "Prędkość maksymalna", value: "71 km/h" },
@@ -611,7 +611,7 @@ export const models = [
       },
       {
         q: "Jaki zasięg ma elektryczny BAW Mini Truck?",
-        a: "Mini Truck ma baterię LiFePO4 o pojemności 15,4 kWh i zasięg co najmniej 150 km, co wystarcza na typowy dzień dostaw w mieście.",
+        a: "Mini Truck ma baterię LiFePO4 o pojemności 15,4 kWh i zasięg do 150 km, co wystarcza na typowy dzień dostaw w mieście.",
       },
       {
         q: "Czy na BAW Mini Truck można dostać dopłatę NaszEauto?",
