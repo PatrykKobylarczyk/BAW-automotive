@@ -169,7 +169,7 @@ export const lightTruck = {
     { value: '7"', label: "wielofunkcyjny ekran dotykowy" },
     { value: "LCD", label: "elektroniczny panel wskaźników" },
     { value: "1785 kg", label: "ładowność, konstrukcja na ramie" },
-    { value: "Tarcze", label: "przednie hamulce tarczowe, tylne bębnowe" },
+    { value: "Hamulce", label: "przednie tarczowe wentylowane, tylne bębnowe" },
   ],
 };
 
@@ -515,7 +515,7 @@ export const models = [
       "Konstrukcja oparta na ramie, ładowność 1785 kg",
       "Przestronna kabina, wygodne fotele i szerokie pole widzenia",
       '7" wielofunkcyjny ekran dotykowy i elektroniczny panel wskaźników LCD',
-      "Przednie hamulce tarczowe, tylne bębnowe",
+      "Hamulce: przednie tarczowe wentylowane, tylne bębnowe",
       "Wersja Light Truck Cargo z zabudową Niewiadów",
     ],
     specs: [
@@ -535,6 +535,7 @@ export const models = [
       { label: "Skrzynia biegów", value: "manualna, 5 biegów" },
       { label: "Napęd", value: "na tylną oś" },
       { label: "Zawieszenie przód i tył", value: "zależne, na resorach piórowych" },
+      { label: "Hamulce", value: "przednie tarczowe wentylowane, tylne bębnowe" },
       { label: "Opony", value: "185 R14 LT" },
       { label: "Skrzynia otwarta (dł. × szer. × wys.)", value: "3700 × 1770 × 395 mm" },
       { label: "Skrzynia wywrotki (dł. × szer. × wys.)", value: "3730 × 1850 × 400 mm" },

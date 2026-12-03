@@ -328,7 +328,7 @@ export function MiniTruck({ headingAs = "h2", detailsHref }: SectionProps) {
                   { value: "100% EV", label: "zero emisji w mieście" },
                   { value: "MINI body", label: "kompaktowa konstrukcja" },
                   { value: "Box / Cargo", label: "dwie wersje zabudowy" },
-                  { value: "Krótkie trasy", label: "idealny do dostaw ostatniej mili" },
+                  { value: "Miejska dystrybucja", label: "idealny do dostaw ostatniej mili" },
                 ]}
               />
               <PriceCta label="Mini Truck, od" price="64 900" cta="Zapytaj o ofertę" detailsHref={detailsHref} />
