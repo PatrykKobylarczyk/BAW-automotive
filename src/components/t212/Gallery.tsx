@@ -91,7 +91,7 @@ function Lightbox({ tab, index, onClose, onIndex }: { tab: number; index: number
   );
 }
 
-/** Gallery as a mosaic per version (T01 SUV, T01 Pick-up, 3D renders) with a full-screen viewer. */
+/** Gallery as a mosaic per version (T01 SUV, P01 Pick-up, 3D renders) with a full-screen viewer. */
 export default function Gallery() {
   const [tab, setTab] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
