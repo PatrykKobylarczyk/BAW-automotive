@@ -157,7 +157,7 @@ export default function ModelVersions({
                   href={versionHref(model, v)}
                   className="group inline-flex items-center gap-2 text-[15px] font-semibold text-white transition hover:text-brand"
                 >
-                  Strona wersji {v.name.replace(/^(212 T01|Light Truck|Mini Truck) /, "")}
+                  Strona wersji {v.name.replace(/^(212 [TP]01|Light Truck|Mini Truck) /, "")}
                   <ArrowRight className="size-4 text-brand transition-transform group-hover:translate-x-0.5" />
                 </Link>
               )}

@@ -101,7 +101,7 @@ export const gallery212: GalleryImage[] = [
     ["paint-black", "Kolor: czerń północy"],
     ["top", "Widok z góry"],
   ]),
-  ...g212("T01 Pick-up", [
+  ...g212("P01 Pick-up", [
     ["pickup-grafit-tyl", "Grafitowy, tył 3/4"],
     ["pickup-grafit-przod", "Grafitowy, przód 3/4"],
     ["pickup-grafit-przod-wyciagarka", "Przód z wyciągarką"],
@@ -175,6 +175,7 @@ export const lightTruck = {
 
 export const prices = [
   { name: "212 T01", fuel: "Diesel", gross: "174 500", net: "141 869,92", href: "/modele/baw-212", featured: true },
+  { name: "212 P01", fuel: "Diesel", gross: "219 000,27", net: "178 049", href: "/modele/baw-212/pick-up" },
   { name: "Light Truck", fuel: "Benzyna", gross: "89 900", net: "73 089,43", href: "/modele/baw-light-truck" },
   { name: "Light Truck Cargo", fuel: "Benzyna · zabudowa Niewiadów", gross: "99 900", net: "81 219,51", href: "/modele/baw-light-truck" },
   { name: "Mini Truck", fuel: "Elektryczny", gross: "64 900", net: "52 764,23", href: "/modele/baw-mini-truck" },
@@ -201,7 +202,7 @@ export const priceList: ({
   featured?: boolean;
 } & ({ gross: number; net?: never } | { net: number; gross?: never }))[] = [
   { model: "212 T01", version: "SUV", fuel: "Diesel", gross: 174500, href: "/modele/baw-212", img: "/cutouts/kafelki/212-t01-suv.webp", featured: true },
-  { model: "212 T01", version: "Pick-up", fuel: "Diesel", net: 178049, href: "/modele/baw-212", img: "/cutouts/kafelki/212-t01-pickup.webp" },
+  { model: "212 P01", version: "Pick-up", fuel: "Diesel", net: 178049, href: "/modele/baw-212", img: "/cutouts/kafelki/212-t01-pickup.webp" },
   { model: "212 Mavero", version: "SUV", fuel: "Benzyna", gross: 199900 },
   { model: "Light Truck (LT7)", version: "Skrzynia", fuel: "Benzyna", net: 73089, href: "/modele/baw-light-truck", img: "/cutouts/kafelki/lt-skrzynia.webp" },
   { model: "Light Truck (LT7)", version: "Skrzynia komunalna", fuel: "Benzyna", net: 76829, href: "/modele/baw-light-truck", img: "/cutouts/kafelki/lt-komunalna.webp" },
@@ -229,7 +230,7 @@ export const lineup: {
   versions: string[];
 }[] = [
   { id: "212-suv", group: "baw-212", label: "T01 SUV", img: "/cutouts/kafelki/212-t01-suv.webp", box: [251, 67, 1349, 970], scale: 0.95, versions: ["SUV"] },
-  { id: "212-pickup", group: "baw-212", label: "T01 Pick-up", img: "/cutouts/kafelki/212-t01-pickup.webp", box: [225, 106, 1374, 970], scale: 0.97, versions: ["Pick-up"] },
+  { id: "212-pickup", group: "baw-212", label: "P01 Pick-up", img: "/cutouts/kafelki/212-t01-pickup.webp", box: [225, 106, 1374, 970], scale: 0.97, versions: ["Pick-up"] },
   { id: "lt-skrzynia", group: "baw-light-truck", label: "Skrzynia", img: "/cutouts/kafelki/lt-skrzynia.webp", box: [197, 147, 1403, 970], scale: 1, versions: ["Skrzynia"] },
   { id: "lt-komunalna", group: "baw-light-truck", label: "Komunalna", img: "/cutouts/kafelki/lt-komunalna.webp", box: [183, 166, 1416, 970], scale: 1, versions: ["Skrzynia komunalna"] },
   { id: "lt-kontener", group: "baw-light-truck", label: "Kontener", img: "/cutouts/kafelki/lt-kontener.webp", box: [239, 85, 1360, 970], scale: 1.06, versions: ["Kontener (Cargo, zabudowa Niewiadów)"] },
@@ -315,13 +316,13 @@ export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-tru
     {
       id: "t01-pickup",
       slug: "pick-up",
-      leadModel: "212 T01",
-      name: "212 T01 Pick-up",
+      leadModel: "212 P01",
+      name: "212 P01 Pick-up",
       category: "Terenowy pick-up",
       badge: "Diesel",
-      price: { model: "212 T01", version: "Pick-up" },
+      price: { model: "212 P01", version: "Pick-up" },
       img: "/cutouts/kafelki/212-t01-pickup.webp",
-      galleryTag: "T01 Pick-up",
+      galleryTag: "P01 Pick-up",
       lead: "Terenowy charakter 212 z otwartą skrzynią ładunkową. Do pracy w terenie, na budowie i w gospodarstwie.",
       points: ["Silnik Diesla", "Podwójna kabina i otwarta skrzynia ładunkowa"],
       note: "Pełną kartę techniczną wersji Pick-up potwierdzamy z importerem. Zapytaj dealera o szczegóły.",

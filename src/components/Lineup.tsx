@@ -493,7 +493,7 @@ export default function Lineup() {
                     {rows.map((r) => {
                       const v = lineup.find((x) => x.img === r.img && x.versions.includes(r.version));
                       const on = v?.id === activeId;
-                      // 212 has two model lines (T01, Mavero), so its rows keep the line name
+                      // 212 has model lines (T01, P01, Mavero), so its rows keep the line name
                       const label = `${m.slug === "baw-212" ? r.model.replace(/^212 /, "") + " " : ""}${r.version.replace(/ \(.*\)/, "")}`;
                       return (
                         <li key={r.model + r.version}>

@@ -286,7 +286,7 @@ export function Offroad212({ headingAs = "h2", detailsHref }: SectionProps) {
               >
                 <span>
                   <small className="block text-[13px] text-muted">Trzy wersje 212</small>
-                  <span className="font-semibold">T01 SUV · T01 Pick-up · Mavero</span>
+                  <span className="font-semibold">T01 SUV · P01 Pick-up · Mavero</span>
                 </span>
                 <ArrowUpRight className="size-5 shrink-0 text-brand transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
