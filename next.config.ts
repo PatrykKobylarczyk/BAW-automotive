@@ -24,6 +24,7 @@ const legacyRedirects: [string, string][] = [
   ["/privacy-policy", "/polityka-prywatnosci"],
   ["/2019/09/16/hello-world", "/"],
   ["/category/:slug*", "/"],
+  ["/author/:slug*", "/"],
   ["/wp-sitemap.xml", "/sitemap.xml"],
   ["/wp-sitemap-:name.xml", "/sitemap.xml"],
   ["/sitemap_index.xml", "/sitemap.xml"],

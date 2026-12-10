@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { useActionState, useEffect, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { sendLead, type LeadState } from "@/app/actions";
 import { prices } from "@/lib/content";
+import { trackLead } from "@/lib/analytics";
 
 export const field =
   "w-full rounded-xl border border-white/10 bg-ink-3/60 px-4 py-3.5 text-[15px] outline-none transition placeholder:text-muted/70 focus:border-brand focus:bg-ink-3";
@@ -67,6 +68,12 @@ export function LeadForm({
     setHidden({ ...a, page: location.pathname, started: String(Date.now()) });
   }, []);
 
+  // Topic of the last submit, read on submit so the conversion event can say which model the lead is about.
+  const topic = useRef("");
+  useEffect(() => {
+    if (state.status === "ok") trackLead({ form: kind, model: topic.current, page: location.pathname });
+  }, [state, kind]);
+
   if (state.status === "ok") {
     return (
       <div role="status" className="flex flex-col items-start gap-4 rounded-3xl border border-brand/50 bg-brand-dark/20 p-8 md:p-10">
@@ -78,7 +85,12 @@ export function LeadForm({
   }
 
   return (
-    <form action={action} className={`relative rounded-3xl border border-white/10 bg-ink-2 p-6 md:p-10 ${className}`}>
+    <form
+      action={action}
+      onSubmit={(e) => {
+        topic.current = String(new FormData(e.currentTarget).get("model") ?? "");
+      }}
+      className={`relative rounded-3xl border border-white/10 bg-ink-2 p-6 md:p-10 ${className}`}>
       <input type="hidden" name="kind" value={kind} />
       {Object.entries(hidden).map(([k, v]) => (
         <input key={k} type="hidden" name={k} value={v} />

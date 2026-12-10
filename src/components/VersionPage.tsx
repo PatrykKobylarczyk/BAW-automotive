@@ -55,7 +55,8 @@ export function versionMetadata(model: VersionModel, slug: string): Metadata {
   const v = find(model, slug);
   if (!v) return {};
   const row = priceRows(v)[0];
-  const title = `BAW ${v.name} — od ${zl(grossOf(row))} zł`;
+  // Whole złote in the title (219 000 zł, not 219 000,27 zł): shorter and cleaner in search results; the exact price stays in the description.
+  const title = `BAW ${v.name} — od ${zl(Math.floor(grossOf(row)))} zł`;
   const path = versionHref(model, v);
   return {
     title,
