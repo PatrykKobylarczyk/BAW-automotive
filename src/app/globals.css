@@ -87,9 +87,11 @@ body {
   }
 }
 
-/* Ekran startowy z rysującym się logo BAW (LogoIntro).
-   play: skrypt w <head> włączył intro, logo się rysuje i ekran czeka (na film w Hero, patrz IntroController).
-   out:  IntroController dał sygnał, ekran znika. Awaryjnie, gdyby JS nie ruszył, ekran znika sam po 8 s. */
+/* Ekran startowy z logo BAW (LogoIntro), tylko na stronie głównej. Trzy warianty do wyboru (html[data-intro-style]):
+   a: cienki kontur rysuje się, potem kolor marki wjeżdża maską ze światłem, ekran odjeżdża w górę jak kurtyna;
+   b: litery wysuwają się spod maski z rozmycia, ekran ścina się do góry;
+   c: kontur i wypełnienie, potem przelot przez logo (logo rośnie na kamerę, strona wyłania się spod spodu).
+   play: logo się animuje; out: IntroController dał sygnał, ekran znika. Awaryjnie, bez JS, ekran znika sam po 5 s. */
 .baw-intro {
   display: none;
 }
@@ -102,62 +104,170 @@ html[data-intro="out"] .baw-intro {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 26px;
   background: var(--color-ink);
+  overflow: hidden;
 }
 html[data-intro="play"] .baw-intro {
-  animation: baw-intro-out 0.55s var(--ease-out-expo) 8s forwards;
+  animation: baw-intro-out 0.5s ease 5s forwards;
 }
-html[data-intro="out"] .baw-intro {
-  animation: baw-intro-exit 0.55s var(--ease-out-expo) forwards;
+.baw-intro-mark {
+  position: relative;
+  width: min(62vw, 420px);
 }
-html[data-intro="out"] .baw-intro-logo {
-  animation: baw-intro-logo-out 0.55s var(--ease-out-expo) forwards;
-}
-.baw-intro-logo {
-  width: min(64vw, 440px);
+.baw-intro-logo,
+.baw-intro-solid {
+  display: block;
+  width: 100%;
   overflow: visible;
 }
-.baw-intro-logo path {
+.baw-intro-solid {
+  position: absolute;
+  inset: 0;
   fill: var(--color-brand);
-  fill-opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+.baw-intro-logo path {
+  fill: transparent;
   stroke: #f2f3f5;
-  stroke-width: 0.3;
+  stroke-width: 0.16;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation:
-    baw-intro-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) calc(0.15s + var(--i, 0) * 0.15s) forwards,
-    baw-intro-fill 0.5s ease-out calc(1.6s + var(--i, 0) * 0.08s) forwards;
 }
+.baw-intro-sheen,
+.baw-intro-glow,
 .baw-intro-line {
-  position: relative;
-  overflow: hidden;
-  height: 1px;
-  width: min(64vw, 440px);
-  background: linear-gradient(to right, transparent, rgb(242 243 245 / 0.35), transparent);
-  transform: scaleX(0);
-  animation: baw-intro-line 1.5s var(--ease-out-expo) 0.5s forwards;
+  display: none;
 }
-/* Gdy film jeszcze się ładuje: po linii przesuwa się czerwony błysk, żeby było widać, że strona żyje. */
-.baw-intro-line::after {
-  content: "";
+
+/* ---------- A: kontur + kolor maską ze światłem, kurtyna ---------- */
+html[data-intro-style="a"] .baw-intro-logo path {
+  animation: baw-intro-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(0.1s + var(--i, 0) * 0.09s) forwards;
+}
+html[data-intro-style="a"] .baw-intro-solid {
+  animation: baw-intro-done-wipe 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.05s forwards;
+}
+html[data-intro-style="a"] .baw-intro-sheen {
+  display: block;
   position: absolute;
-  inset: 0;
-  width: 30%;
-  background: linear-gradient(to right, transparent, var(--color-brand-hover), transparent);
-  transform: translateX(-100%);
-  animation: baw-intro-scan 1.1s ease-in-out 2.9s infinite;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 22%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  filter: blur(6px);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  animation: baw-intro-sheen 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.05s forwards;
 }
+html[data-intro-style="a"] .baw-intro-line {
+  display: block;
+  height: 1px;
+  width: min(62vw, 420px);
+  background: linear-gradient(to right, transparent, rgb(242 243 245 / 0.3), transparent);
+  transform: scaleX(0);
+  animation: baw-intro-line 1.2s var(--ease-out-expo) 0.3s forwards;
+}
+html[data-intro="out"][data-intro-style="a"] .baw-intro {
+  animation: baw-intro-exit-curtain 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+html[data-intro="out"][data-intro-style="a"] .baw-intro-mark {
+  animation: baw-intro-mark-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* ---------- B: litery spod maski, ścięcie w górę ---------- */
+html[data-intro-style="b"] .baw-intro-logo {
+  overflow: hidden;
+}
+html[data-intro-style="b"] .baw-intro-logo path {
+  fill: #f2f3f5;
+  stroke: none;
+  transform-box: fill-box;
+  transform: translateY(110%);
+  filter: blur(3px);
+  animation:
+    baw-intro-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--i, 0) * 0.1s) forwards,
+    baw-intro-done-tint 0.5s ease calc(1.1s + var(--i, 0) * 0.06s) forwards;
+}
+html[data-intro-style="b"] .baw-intro-line {
+  display: block;
+  height: 2px;
+  width: 44px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  animation: baw-intro-line 0.7s var(--ease-out-expo) 0.8s forwards;
+}
+html[data-intro="out"][data-intro-style="b"] .baw-intro {
+  animation: baw-intro-exit-clip 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* ---------- C: kontur + wypełnienie, przelot przez logo ---------- */
+html[data-intro-style="c"] .baw-intro-glow {
+  display: block;
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(144 29 58 / 0.28), transparent 60%);
+  opacity: 0;
+  animation: baw-intro-glow 1.6s ease 0.2s forwards;
+}
+html[data-intro-style="c"] .baw-intro-logo path {
+  animation:
+    baw-intro-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) calc(0.1s + var(--i, 0) * 0.08s) forwards,
+    baw-intro-done-fill 0.45s ease-out calc(0.95s + var(--i, 0) * 0.06s) forwards;
+}
+html[data-intro="out"][data-intro-style="c"] .baw-intro {
+  animation: baw-intro-exit 0.7s ease-in 0.1s forwards;
+}
+html[data-intro="out"][data-intro-style="c"] .baw-intro-mark {
+  animation: baw-intro-fly 0.8s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
 @keyframes baw-intro-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
-@keyframes baw-intro-fill {
+@keyframes baw-intro-done-wipe {
   to {
-    fill-opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes baw-intro-sheen {
+  0% {
+    opacity: 1;
+    transform: translateX(-60%);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(480%);
+  }
+}
+@keyframes baw-intro-rise {
+  to {
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+@keyframes baw-intro-done-tint {
+  to {
+    fill: var(--color-brand);
+  }
+}
+@keyframes baw-intro-done-fill {
+  to {
+    fill: var(--color-brand);
     stroke-opacity: 0;
+  }
+}
+@keyframes baw-intro-glow {
+  to {
+    opacity: 1;
   }
 }
 @keyframes baw-intro-line {
@@ -165,17 +275,20 @@ html[data-intro="out"] .baw-intro-logo {
     transform: scaleX(1);
   }
 }
-@keyframes baw-intro-scan {
+@keyframes baw-intro-mark-lift {
   to {
-    transform: translateX(340%);
+    transform: translateY(-40px);
+    opacity: 0;
   }
 }
-@keyframes baw-intro-logo-out {
+@keyframes baw-intro-fly {
   to {
-    transform: scale(1.08);
+    transform: scale(14);
+    opacity: 0;
+    filter: blur(6px);
   }
 }
-/* Dwie identyczne klatki o różnych nazwach: zmiana stanu play → out musi uruchomić animację od nowa. */
+/* Osobne nazwy dla awaryjnego zniknięcia i wyjść: zmiana stanu play → out musi uruchomić animację od nowa. */
 @keyframes baw-intro-out {
   to {
     opacity: 0;
@@ -185,6 +298,18 @@ html[data-intro="out"] .baw-intro-logo {
 @keyframes baw-intro-exit {
   to {
     opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes baw-intro-exit-curtain {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+@keyframes baw-intro-exit-clip {
+  to {
+    clip-path: inset(0 0 100% 0);
     visibility: hidden;
   }
 }

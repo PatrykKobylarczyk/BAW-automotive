@@ -4,9 +4,9 @@ import { useEffect } from "react";
 import { INTRO_DONE_EVENT, introPlaying } from "@/lib/intro";
 
 /** Ile pełne, czerwone logo zostaje na ekranie po skończeniu rysowania, zanim ekran zacznie znikać. */
-const HOLD_MS = 600;
+const HOLD_MS = 250;
 /** Najdłużej czekamy na film. Po tym czasie ekran znika, nawet jeśli film jeszcze się ładuje. */
-const MAX_MS = 6000;
+const MAX_MS = 3000;
 
 /** Gotowy do grania: ma klatki na teraz i na chwilę do przodu (HAVE_FUTURE_DATA). */
 function videoReady(video: HTMLVideoElement | null) {
@@ -29,8 +29,8 @@ const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, Math.max(0, 
 function logoDrawn(root: HTMLElement) {
   const fills = root
     .getAnimations({ subtree: true })
-    .filter((a) => a instanceof CSSAnimation && a.animationName === "baw-intro-fill");
-  if (!fills.length) return wait(2600);
+    .filter((a) => a instanceof CSSAnimation && a.animationName.startsWith("baw-intro-done"));
+  if (!fills.length) return wait(1800);
   return Promise.all(fills.map((a) => a.finished.catch(() => undefined))).then(() => undefined);
 }
 
