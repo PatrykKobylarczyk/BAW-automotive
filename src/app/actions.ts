@@ -4,6 +4,7 @@ import { Resolver } from "node:dns/promises";
 import { isIP } from "node:net";
 import nodemailer, { type SendMailOptions } from "nodemailer";
 import { company } from "@/lib/content";
+import { SITE_URL } from "@/lib/seo";
 
 export type LeadState = { status: "idle" | "ok" | "error"; message?: string };
 
@@ -25,7 +26,20 @@ const FIELDS = {
 } as const;
 
 /** Where the lead came from, filled in by the browser: page, referrer and UTM tags of the first visit. */
-const TRACKING = ["page", "landing", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"] as const;
+const TRACKING = {
+  page: "Strona formularza",
+  landing: "Strona wejścia",
+  referrer: "Skąd przyszedł",
+  utm_source: "utm_source",
+  utm_medium: "utm_medium",
+  utm_campaign: "utm_campaign",
+  utm_term: "utm_term",
+  utm_content: "utm_content",
+  gclid: "gclid (Google Ads)",
+} as const;
+
+/** The browser sends paths like /kontakt; the lead e-mail shows them as clickable addresses. */
+const absolute = (path: string) => (path.startsWith("/") ? SITE_URL + path : path);
 
 /** Network errors worth another try; anything else (bad password, rejected sender) fails at once. */
 const TRANSIENT = new Set(["EBUSY", "EAI_AGAIN", "ETIMEDOUT", "ECONNRESET", "ECONNECTION", "ESOCKET", "EDNS", "ENOTFOUND"]);
@@ -80,15 +94,23 @@ export async function sendLead(_prev: LeadState, form: FormData): Promise<LeadSt
     return { status: "error", message: "Zaznacz zgodę na przetwarzanie danych." };
   }
 
-  const tracking = TRACKING.map((k) => [k, clean(form.get(k), 500)] as [string, string]).filter(([, v]) => v);
+  const tracking = Object.entries(TRACKING)
+    .map(([k, label]) => {
+      const v = clean(form.get(k), 500);
+      return [`[źródło] ${label}`, k === "page" || k === "landing" ? absolute(v) : v] as [string, string];
+    })
+    .filter(([, v]) => v);
   const subject =
     kind === "dealer"
       ? `Zgłoszenie dealerskie: ${get(FIELDS.company)} (${name})`
       : `Zapytanie ze strony: ${get(FIELDS.model) || "kontakt"} (${name})`;
-  const rows = [...data, ...tracking.map(([k, v]) => [`[źródło] ${k}`, v] as [string, string])];
+  const rows = [...data, ...tracking];
   const text = rows.map(([l, v]) => `${l}: ${v}`).join("\n");
   const html = `<table cellpadding="6" style="border-collapse:collapse;font:14px sans-serif">${rows
-    .map(([l, v]) => `<tr><td style="color:#666;vertical-align:top">${escapeHtml(l)}</td><td>${escapeHtml(v).replace(/\n/g, "<br>")}</td></tr>`)
+    .map(([l, v]) => {
+      const cell = /^https?:\/\/\S+$/.test(v) ? `<a href="${escapeHtml(v)}">${escapeHtml(v)}</a>` : escapeHtml(v).replace(/\n/g, "<br>");
+      return `<tr><td style="color:#666;vertical-align:top">${escapeHtml(l)}</td><td>${cell}</td></tr>`;
+    })
     .join("")}</table>`;
 
   // Values pasted into the Vercel dashboard often carry a stray space or newline
