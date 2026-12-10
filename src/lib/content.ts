@@ -1,3 +1,5 @@
+import { SHOW_MAVERO } from "./features";
+
 
 // Video and photos from the previous WordPress site (the importer's own material), hosted here since the switch.
 // The hero film is only 854×480: swap in a 1080p or 4K master when the importer has one.
@@ -188,7 +190,7 @@ export const prices = [
  * importer gave, gross or net, exactly as in the sheet; the other one is worked out with 23% VAT.
  * The price cards on the home page and /cennik show every row too.
  */
-export const priceList: ({
+export type PriceRow = {
   model: string;
   version: string;
   fuel: string;
@@ -200,10 +202,14 @@ export const priceList: ({
    */
   img?: string;
   featured?: boolean;
-} & ({ gross: number; net?: never } | { net: number; gross?: never }))[] = [
+  /** Left out of the site while true (see src/lib/features.ts) */
+  hidden?: boolean;
+} & ({ gross: number; net?: never } | { net: number; gross?: never });
+
+const allPrices: PriceRow[] = [
   { model: "212 T01", version: "SUV", fuel: "Diesel", gross: 174500, href: "/modele/baw-212", img: "/cutouts/kafelki/212-t01-suv.webp", featured: true },
   { model: "212 P01", version: "Pick-up", fuel: "Diesel", net: 178049, href: "/modele/baw-212", img: "/cutouts/kafelki/212-t01-pickup.webp" },
-  { model: "212 Mavero", version: "SUV", fuel: "Benzyna", gross: 199900 },
+  { model: "212 Mavero", version: "SUV", fuel: "Benzyna", gross: 199900, hidden: !SHOW_MAVERO },
   { model: "Light Truck (LT7)", version: "Skrzynia", fuel: "Benzyna", net: 73089, href: "/modele/baw-light-truck", img: "/cutouts/kafelki/lt-skrzynia.webp" },
   { model: "Light Truck (LT7)", version: "Skrzynia komunalna", fuel: "Benzyna", net: 76829, href: "/modele/baw-light-truck", img: "/cutouts/kafelki/lt-komunalna.webp" },
   { model: "Light Truck (LT7)", version: "Kontener (Cargo, zabudowa Niewiadów)", fuel: "Benzyna", net: 81220, href: "/modele/baw-light-truck", img: "/cutouts/kafelki/lt-kontener.webp" },
@@ -212,6 +218,9 @@ export const priceList: ({
   { model: "Mini Truck EV", version: "Box", fuel: "Elektryczny", gross: 64900, href: "/modele/baw-mini-truck", img: "/cutouts/kafelki/mini-box.webp" },
   { model: "Mini Truck EV", version: "Cargo", fuel: "Elektryczny", gross: 69900, href: "/modele/baw-mini-truck", img: "/cutouts/kafelki/mini-cargo.webp" },
 ];
+
+/** Rows on the site: the ones switched off in src/lib/features.ts are left out. */
+export const priceList = allPrices.filter((r) => !r.hidden);
 
 /**
  * The home page lineup: every version we have a photo of, standing side by side like a press photo of the whole
@@ -292,9 +301,11 @@ export type ModelVersion = {
   lead: string;
   points: string[];
   note?: string;
+  /** Left out of the site while true (see src/lib/features.ts) */
+  hidden?: boolean;
 };
 
-export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-truck", ModelVersion[]> = {
+const allModelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-truck", ModelVersion[]> = {
   "baw-212": [
     {
       id: "t01-suv",
@@ -337,6 +348,7 @@ export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-tru
       lead: "Benzynowa odmiana 212 w nadwoziu SUV.",
       points: ["Silnik benzynowy", "Nadwozie SUV"],
       note: "Zdjęcia i dane techniczne Mavero pojawią się wkrótce. Zapytaj dealera o dostępność.",
+      hidden: !SHOW_MAVERO,
     },
   ],
   "baw-light-truck": [
@@ -415,6 +427,11 @@ export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-tru
     },
   ],
 };
+
+/** Versions on the site: the ones switched off in src/lib/features.ts are left out everywhere, sitemap included. */
+export const modelVersions = Object.fromEntries(
+  Object.entries(allModelVersions).map(([m, vs]) => [m, vs.filter((v) => !v.hidden)]),
+) as typeof allModelVersions;
 
 export type VersionModel = keyof typeof modelVersions;
 
