@@ -2,7 +2,7 @@
 
 import { Resolver } from "node:dns/promises";
 import { isIP } from "node:net";
-import nodemailer from "nodemailer";
+import nodemailer, { type SendMailOptions } from "nodemailer";
 import { company } from "@/lib/content";
 
 export type LeadState = { status: "idle" | "ok" | "error"; message?: string };
@@ -106,41 +106,129 @@ export async function sendLead(_prev: LeadState, form: FormData): Promise<LeadSt
   }
 
   const port = Number(SMTP_PORT ?? 465);
-  const mail = {
-    from: { name: "Strona BAW Automotive", address: env("LEADS_FROM") ?? SMTP_USER },
-    to: env("LEADS_TO") ?? company.email,
-    ...(emailOk ? { replyTo: { name, address: email } } : {}),
-    subject,
-    text,
-    html,
-  };
+  const fromAddress = env("LEADS_FROM") ?? SMTP_USER;
+  const smtp = { host: SMTP_HOST, port, user: SMTP_USER, pass: SMTP_PASS };
 
+  try {
+    await deliver(smtp, {
+      from: { name: "Strona BAW Automotive", address: fromAddress },
+      to: env("LEADS_TO") ?? company.email,
+      ...(emailOk ? { replyTo: { name, address: email } } : {}),
+      subject,
+      text,
+      html,
+    });
+  } catch (e) {
+    console.error("[lead] sending failed", e, "\n" + subject + "\n" + text);
+    return { status: "error", message: `Nie udało się wysłać. Spróbuj ponownie albo napisz na ${company.email}.` };
+  }
+
+  // Thank-you copy for the visitor; a failure here is only logged, the lead itself is already delivered
+  if (emailOk) {
+    try {
+      await deliver(smtp, confirmation({ kind, name, email, from: fromAddress, data }));
+    } catch (e) {
+      console.error("[lead] confirmation to the visitor failed", e);
+    }
+  }
+  return { status: "ok" };
+}
+
+type Smtp = { host: string; port: number; user: string; pass: string };
+
+/** Sends one message, retrying network errors; a rejected login or address fails at once. */
+async function deliver(smtp: Smtp, mail: SendMailOptions) {
   let lastError: unknown;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       // Vercel functions sometimes fail the system lookup (getaddrinfo EBUSY / EAI_AGAIN),
       // so resolve the host over public DNS ourselves and keep the name for TLS
-      const ip = await resolveHost(SMTP_HOST);
+      const ip = await resolveHost(smtp.host);
       const transport = nodemailer.createTransport({
-        host: ip ?? SMTP_HOST,
-        port,
-        secure: port === 465,
-        auth: { user: SMTP_USER, pass: SMTP_PASS },
-        tls: { servername: SMTP_HOST },
+        host: ip ?? smtp.host,
+        port: smtp.port,
+        secure: smtp.port === 465,
+        auth: { user: smtp.user, pass: smtp.pass },
+        tls: { servername: smtp.host },
         connectionTimeout: 10_000,
         greetingTimeout: 10_000,
         socketTimeout: 15_000,
       });
       await transport.sendMail(mail);
-      return { status: "ok" };
+      return;
     } catch (e) {
       lastError = e;
       const code = (e as { code?: string }).code ?? "";
-      console.error(`[lead] attempt ${attempt} via ${SMTP_HOST}:${port} failed: ${code} ${(e as Error).message}`);
+      console.error(`[lead] attempt ${attempt} via ${smtp.host}:${smtp.port} failed: ${code} ${(e as Error).message}`);
       if (!TRANSIENT.has(code) && !/getaddrinfo/.test((e as Error).message)) break;
       if (attempt < 3) await new Promise((r) => setTimeout(r, 500 * attempt));
     }
   }
-  console.error("[lead] sending failed", lastError, "\n" + subject + "\n" + text);
-  return { status: "error", message: `Nie udało się wysłać. Spróbuj ponownie albo napisz na ${company.email}.` };
+  throw lastError;
+}
+
+/** Fields the visitor typed freely are left out of the copy, so the form can't be used to mail arbitrary text to others. */
+const NOT_ECHOED: string[] = [FIELDS.message, FIELDS.experience];
+
+/**
+ * The automatic reply to the visitor: the same words the form shows after sending, plus a summary of the
+ * submitted fields. Replies go to the office mailbox.
+ */
+function confirmation({ kind, name, email, from, data }: {
+  kind: "dealer" | "kontakt";
+  name: string;
+  email: string;
+  from: string;
+  data: [string, string][];
+}): SendMailOptions {
+  const topic = data.find(([l]) => l === FIELDS.model)?.[1] ?? "";
+  const note = data.find(([l]) => l === FIELDS.message)?.[1] ?? "";
+  let lead = "Otrzymaliśmy Twoją wiadomość. Odezwiemy się najszybciej, jak to możliwe.";
+  let subject = "Dziękujemy za wiadomość – BAW Automotive";
+  const city = topic.match(/^Powiadomienie o otwarciu: (.+)$/)?.[1];
+  const testDrive = topic.match(/^212 [A-Z]\d+: (.+)$/)?.[1];
+  if (city) {
+    lead = `Zapisaliśmy Cię. Damy znać, gdy salon BAW w mieście ${city} będzie gotowy.`;
+    subject = "Zapisaliśmy Cię na powiadomienie o otwarciu salonu – BAW Automotive";
+  } else if (testDrive) {
+    const slot = note.match(/^Preferowany termin: (.+)$/)?.[1];
+    lead = `Zgłoszenie przyjęte. ${testDrive}${slot ? `, termin: ${slot.toLowerCase()}` : ""}. Doradca oddzwoni, żeby potwierdzić szczegóły.`;
+    subject = "Zgłoszenie jazdy próbnej przyjęte – BAW Automotive";
+  } else if (kind === "dealer") {
+    subject = "Dziękujemy za zgłoszenie dealerskie – BAW Automotive";
+  }
+
+  const rows = data.filter(([l]) => !NOT_ECHOED.includes(l));
+  const sign = `Zespół BAW Automotive\n${company.street}, ${company.city}\n${company.email}`;
+  const text = [
+    `Dzień dobry ${name},`,
+    "",
+    `Dziękujemy! ${lead}`,
+    "",
+    "Przesłane dane:",
+    ...rows.map(([l, v]) => `${l}: ${v}`),
+    "",
+    "Jeśli chcesz coś dodać, po prostu odpowiedz na tego maila.",
+    "",
+    sign,
+  ].join("\n");
+  const html = `<div style="font:15px/1.5 sans-serif;color:#222">
+<p>Dzień dobry ${escapeHtml(name)},</p>
+<p><strong>Dziękujemy!</strong> ${escapeHtml(lead)}</p>
+<p style="margin-top:24px;color:#666">Przesłane dane:</p>
+<table cellpadding="6" style="border-collapse:collapse;font:14px sans-serif">${rows
+    .map(([l, v]) => `<tr><td style="color:#666;vertical-align:top">${escapeHtml(l)}</td><td>${escapeHtml(v)}</td></tr>`)
+    .join("")}</table>
+<p style="margin-top:24px">Jeśli chcesz coś dodać, po prostu odpowiedz na tego maila.</p>
+<p>${escapeHtml(sign).replace(/\n/g, "<br>")}</p>
+</div>`;
+
+  return {
+    from: { name: "BAW Automotive", address: from },
+    to: { name, address: email },
+    replyTo: company.email,
+    subject,
+    text,
+    html,
+  };
 }
