@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Box, Check, ImageIcon, Images, Loader2, Rotate3d } from "lucide-react";
 import { useLenis } from "lenis/react";
 import { useRef, useState } from "react";
+import { SHOW_MAVERO } from "@/lib/features";
 import { colors212, lightTruck, lightTruckGallery, miniTruckVersions, offroadFeatures, offroadSpecs, paints212 } from "@/lib/content";
 import { pageTitle, pageTop } from "@/lib/styles";
 import { Eyebrow, MagneticButton, Reveal, SplitText } from "./ui";
@@ -285,8 +286,8 @@ export function Offroad212({ headingAs = "h2", detailsHref }: SectionProps) {
                 className="group mt-8 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 transition hover:border-brand"
               >
                 <span>
-                  <small className="block text-[13px] text-muted">Trzy wersje 212</small>
-                  <span className="font-semibold">T01 SUV · P01 Pick-up · Mavero</span>
+                  <small className="block text-[13px] text-muted">{SHOW_MAVERO ? "Trzy wersje 212" : "Dwie wersje 212"}</small>
+                  <span className="font-semibold">T01 SUV · P01 Pick-up{SHOW_MAVERO && " · Mavero"}</span>
                 </span>
                 <ArrowUpRight className="size-5 shrink-0 text-brand transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>

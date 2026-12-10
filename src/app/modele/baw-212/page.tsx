@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ModelGallery from "@/components/ModelGallery";
+import { SHOW_MAVERO } from "@/lib/features";
 import ModelVersions from "@/components/ModelVersions";
 import { Offroad212 } from "@/components/Models";
 import { Contact } from "@/components/Closing";
@@ -19,8 +20,12 @@ export default function Page() {
       <Offroad212 headingAs="h1" />
       <ModelVersions
         model="baw-212"
-        title="212 w trzech wersjach."
-        lead="Terenowy SUV z dieslem, pick-up z otwartą skrzynią i benzynowe Mavero. Ceny według cennika importera."
+        title={SHOW_MAVERO ? "212 w trzech wersjach." : "212 w dwóch wersjach."}
+        lead={
+          SHOW_MAVERO
+            ? "Terenowy SUV z dieslem, pick-up z otwartą skrzynią i benzynowe Mavero. Ceny według cennika importera."
+            : "Terenowy SUV z dieslem i pick-up z otwartą skrzynią. Ceny według cennika importera."
+        }
       />
       <ModelGallery title="BAW 212 z każdej strony" alt="BAW 212" images={gallery212} fit="contain" />
       <Highlights model={model} />
