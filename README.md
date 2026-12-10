@@ -32,7 +32,7 @@ Formularz kontaktowy i zgłoszenie dealerskie wysyłają maila przez SMTP (`src/
 | Zmienna | Opis |
 | --- | --- |
 | `SMTP_HOST`, `SMTP_PORT` (domyślnie 465), `SMTP_USER`, `SMTP_PASS` | skrzynka nadawcza, np. ta sama, z której wysyła dziś WordPress |
-| `LEADS_TO` | adres odbiorcy (domyślnie `biuro@bawautomotive.com.pl`), można podać kilka po przecinku |
+| `LEADS_TO` | adres odbiorcy (domyślnie `biuro@bawautomotive.pl`), można podać kilka po przecinku |
 | `LEADS_FROM` | adres nadawcy (domyślnie `SMTP_USER`) |
 
 Mail zawiera dane z formularza oraz źródło: podstronę, stronę wejścia, referrer, tagi UTM i `gclid`. Ochrona przed spamem: ukryte pole i minimalny czas wypełnienia. Bez skonfigurowanego SMTP formularz pokazuje adres e-mail i zapisuje zgłoszenie w logach Vercela.

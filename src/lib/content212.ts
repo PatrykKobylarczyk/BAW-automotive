@@ -121,7 +121,7 @@ export const paints212 = [
 const t01 = priceList.find((r) => r.model === "212 T01" && r.version === "SUV")!;
 export const price = { gross: zl(grossOf(t01)), net: zl(netOf(t01)), version: "212 T01 Diesel" };
 
-/** The 212 range (T01 SUV, T01 Pick-up, Mavero): cut-out photo, gross price from the price list, link to its page */
+/** The 212 range (T01 SUV, P01 Pick-up, Mavero when SHOW_MAVERO is on): cut-out photo, gross price from the price list, link to its page */
 export const range212 = modelVersions["baw-212"].map((v) => {
   const row = priceList.find((r) => r.model === v.price.model && r.version === v.price.version);
   return { name: v.name, badge: v.badge, img: v.img, lead: v.lead, gross: row ? grossOf(row) : undefined, href: versionHref("baw-212", v) };
@@ -173,7 +173,7 @@ export const galleryTabs = [
     photos: photos("gallery/212", ["t01-czarny-przod", "t01-bialy-przod-1", "t01-bialy-tyl-1", "t01-bialy-przod-2", "t01-bialy-tyl-2"]),
   },
   {
-    name: "T01 Pick-up",
+    name: "P01 Pick-up",
     studio: true,
     photos: [
       ...photos("gallery/212", ["pickup-grafit-przod-wyciagarka", "pickup-grafit-przod", "pickup-grafit-tyl"]),

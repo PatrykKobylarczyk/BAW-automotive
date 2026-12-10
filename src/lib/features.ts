@@ -1,6 +1,9 @@
 /**
- * Feature flags for site content.
- *
+ * Feature flags for site content: parts of the site that are ready but not on offer yet.
+ * Flip one to `true` to bring it back; the data stays in place either way.
+ */
+
+/**
  * SHOW_FINANCING: financing / leasing / credit mentions (CTAs, FAQ entries,
  * meta descriptions, the "Finansowanie" tile on /212). Hidden for now; flip to
  * `true` to bring every mention back. All copy stays in the codebase, wrapped
@@ -17,3 +20,9 @@ export function fin<T>(withFinancing: T, without: T): T {
 export function withoutFinancing<T extends { financing?: boolean }>(items: T[]): T[] {
   return SHOW_FINANCING ? items : items.filter((i) => !i.financing);
 }
+
+/**
+ * SHOW_MAVERO: 212 Mavero (petrol SUV), hidden until the importer settles its sale in Poland. When false it is
+ * left out of the price list, the 212 range, its version page (/modele/baw-212/mavero gives 404), the sitemap and the texts.
+ */
+export const SHOW_MAVERO = false;

@@ -38,7 +38,7 @@ const unconfirmedSpecs = new Set(["baw-212/pick-up", "baw-212/mavero"]);
 export const versionParams = (model: VersionModel) =>
   modelVersions[model].filter((v) => v.slug).map((v) => ({ wersja: v.slug! }));
 
-/** "T01 Pick-up", "Mavero", "Kontener": the version's name without the model's */
+/** "P01 Pick-up", "Mavero", "Kontener": the version's name without the model's */
 const shortName = (v: ModelVersion) => v.name.replace(/^(212 |Light Truck |Mini Truck )/, "");
 
 function find(model: VersionModel, slug: string) {

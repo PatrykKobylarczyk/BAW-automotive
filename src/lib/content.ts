@@ -1,4 +1,4 @@
-import { fin, SHOW_FINANCING } from "./features";
+import { fin, SHOW_FINANCING, SHOW_MAVERO } from "./features";
 
 // Video and photos from the previous WordPress site (the importer's own material), hosted here since the switch.
 // The hero film is only 854×480: swap in a 1080p or 4K master when the importer has one.
@@ -102,7 +102,7 @@ export const gallery212: GalleryImage[] = [
     ["paint-black", "Kolor: czerń północy"],
     ["top", "Widok z góry"],
   ]),
-  ...g212("T01 Pick-up", [
+  ...g212("P01 Pick-up", [
     ["pickup-grafit-tyl", "Grafitowy, tył 3/4"],
     ["pickup-grafit-przod", "Grafitowy, przód 3/4"],
     ["pickup-grafit-przod-wyciagarka", "Przód z wyciągarką"],
@@ -170,12 +170,13 @@ export const lightTruck = {
     { value: '7"', label: "wielofunkcyjny ekran dotykowy" },
     { value: "LCD", label: "elektroniczny panel wskaźników" },
     { value: "1785 kg", label: "ładowność, konstrukcja na ramie" },
-    { value: "Tarcze", label: "przednie hamulce tarczowe, tylne bębnowe" },
+    { value: "Hamulce", label: "przednie tarczowe wentylowane, tylne bębnowe" },
   ],
 };
 
 export const prices = [
   { name: "212 T01", fuel: "Diesel", gross: "174 500", net: "141 869,92", href: "/modele/baw-212", featured: true },
+  { name: "212 P01", fuel: "Diesel", gross: "219 000,27", net: "178 049", href: "/modele/baw-212/pick-up" },
   { name: "Light Truck", fuel: "Benzyna", gross: "89 900", net: "73 089,43", href: "/modele/baw-light-truck" },
   { name: "Light Truck Cargo", fuel: "Benzyna · zabudowa Niewiadów", gross: "99 900", net: "81 219,51", href: "/modele/baw-light-truck" },
   { name: "Mini Truck", fuel: "Elektryczny", gross: "64 900", net: "52 764,23", href: "/modele/baw-mini-truck" },
@@ -188,7 +189,7 @@ export const prices = [
  * importer gave, gross or net, exactly as in the sheet; the other one is worked out with 23% VAT.
  * The price cards on the home page and /cennik show every row too.
  */
-export const priceList: ({
+export type PriceRow = {
   model: string;
   version: string;
   fuel: string;
@@ -200,10 +201,14 @@ export const priceList: ({
    */
   img?: string;
   featured?: boolean;
-} & ({ gross: number; net?: never } | { net: number; gross?: never }))[] = [
+  /** Left out of the site while true (see src/lib/features.ts) */
+  hidden?: boolean;
+} & ({ gross: number; net?: never } | { net: number; gross?: never });
+
+const allPrices: PriceRow[] = [
   { model: "212 T01", version: "SUV", fuel: "Diesel", gross: 174500, href: "/modele/baw-212", img: "/cutouts/kafelki/212-t01-suv.webp", featured: true },
-  { model: "212 T01", version: "Pick-up", fuel: "Diesel", net: 178049, href: "/modele/baw-212", img: "/cutouts/kafelki/212-t01-pickup.webp" },
-  { model: "212 Mavero", version: "SUV", fuel: "Benzyna", gross: 199900 },
+  { model: "212 P01", version: "Pick-up", fuel: "Diesel", net: 178049, href: "/modele/baw-212", img: "/cutouts/kafelki/212-t01-pickup.webp" },
+  { model: "212 Mavero", version: "SUV", fuel: "Benzyna", gross: 199900, hidden: !SHOW_MAVERO },
   { model: "Light Truck (LT7)", version: "Skrzynia", fuel: "Benzyna", net: 73089, href: "/modele/baw-light-truck", img: "/cutouts/kafelki/lt-skrzynia.webp" },
   { model: "Light Truck (LT7)", version: "Skrzynia komunalna", fuel: "Benzyna", net: 76829, href: "/modele/baw-light-truck", img: "/cutouts/kafelki/lt-komunalna.webp" },
   { model: "Light Truck (LT7)", version: "Kontener (Cargo, zabudowa Niewiadów)", fuel: "Benzyna", net: 81220, href: "/modele/baw-light-truck", img: "/cutouts/kafelki/lt-kontener.webp" },
@@ -212,6 +217,9 @@ export const priceList: ({
   { model: "Mini Truck EV", version: "Box", fuel: "Elektryczny", gross: 64900, href: "/modele/baw-mini-truck", img: "/cutouts/kafelki/mini-box.webp" },
   { model: "Mini Truck EV", version: "Cargo", fuel: "Elektryczny", gross: 69900, href: "/modele/baw-mini-truck", img: "/cutouts/kafelki/mini-cargo.webp" },
 ];
+
+/** Rows on the site: the ones switched off in src/lib/features.ts are left out. */
+export const priceList = allPrices.filter((r) => !r.hidden);
 
 /**
  * The home page lineup: every version we have a photo of, standing side by side like a press photo of the whole
@@ -230,7 +238,7 @@ export const lineup: {
   versions: string[];
 }[] = [
   { id: "212-suv", group: "baw-212", label: "T01 SUV", img: "/cutouts/kafelki/212-t01-suv.webp", box: [251, 67, 1349, 970], scale: 0.95, versions: ["SUV"] },
-  { id: "212-pickup", group: "baw-212", label: "T01 Pick-up", img: "/cutouts/kafelki/212-t01-pickup.webp", box: [225, 106, 1374, 970], scale: 0.97, versions: ["Pick-up"] },
+  { id: "212-pickup", group: "baw-212", label: "P01 Pick-up", img: "/cutouts/kafelki/212-t01-pickup.webp", box: [225, 106, 1374, 970], scale: 0.97, versions: ["Pick-up"] },
   { id: "lt-skrzynia", group: "baw-light-truck", label: "Skrzynia", img: "/cutouts/kafelki/lt-skrzynia.webp", box: [197, 147, 1403, 970], scale: 1, versions: ["Skrzynia"] },
   { id: "lt-komunalna", group: "baw-light-truck", label: "Komunalna", img: "/cutouts/kafelki/lt-komunalna.webp", box: [183, 166, 1416, 970], scale: 1, versions: ["Skrzynia komunalna"] },
   { id: "lt-kontener", group: "baw-light-truck", label: "Kontener", img: "/cutouts/kafelki/lt-kontener.webp", box: [239, 85, 1360, 970], scale: 1.06, versions: ["Kontener (Cargo, zabudowa Niewiadów)"] },
@@ -253,7 +261,7 @@ export const lineupSpecs: Record<(typeof lineup)[number]["group"], { value: stri
   ],
   "baw-mini-truck": [
     { value: "100% EV", label: "zero emisji w mieście" },
-    { value: "150 km", label: "zasięgu (min.)" },
+    { value: "do 150 km", label: "zasięgu" },
     { value: "3,8 m", label: "długości, parkuje wszędzie" },
   ],
 };
@@ -292,9 +300,11 @@ export type ModelVersion = {
   lead: string;
   points: string[];
   note?: string;
+  /** Left out of the site while true (see src/lib/features.ts) */
+  hidden?: boolean;
 };
 
-export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-truck", ModelVersion[]> = {
+const allModelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-truck", ModelVersion[]> = {
   "baw-212": [
     {
       id: "t01-suv",
@@ -316,13 +326,13 @@ export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-tru
     {
       id: "t01-pickup",
       slug: "pick-up",
-      leadModel: "212 T01",
-      name: "212 T01 Pick-up",
+      leadModel: "212 P01",
+      name: "212 P01 Pick-up",
       category: "Terenowy pick-up",
       badge: "Diesel",
-      price: { model: "212 T01", version: "Pick-up" },
+      price: { model: "212 P01", version: "Pick-up" },
       img: "/cutouts/kafelki/212-t01-pickup.webp",
-      galleryTag: "T01 Pick-up",
+      galleryTag: "P01 Pick-up",
       lead: "Terenowy charakter 212 z otwartą skrzynią ładunkową. Do pracy w terenie, na budowie i w gospodarstwie.",
       points: ["Silnik Diesla", "Podwójna kabina i otwarta skrzynia ładunkowa"],
       note: "Pełną kartę techniczną wersji Pick-up potwierdzamy z importerem. Zapytaj dealera o szczegóły.",
@@ -337,6 +347,7 @@ export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-tru
       lead: "Benzynowa odmiana 212 w nadwoziu SUV.",
       points: ["Silnik benzynowy", "Nadwozie SUV"],
       note: "Zdjęcia i dane techniczne Mavero pojawią się wkrótce. Zapytaj dealera o dostępność.",
+      hidden: !SHOW_MAVERO,
     },
   ],
   "baw-light-truck": [
@@ -400,7 +411,7 @@ export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-tru
       price: { model: "Mini Truck EV", version: "Box" },
       img: "/cutouts/kafelki/mini-box.webp",
       lead: "Kompaktowy elektryczny dostawczak do dostaw ostatniej mili i stałych tras po mieście.",
-      points: ["Bateria LiFePO4 15,4 kWh", "Zasięg min. 150 km", "Silnik 30 kW, 110 Nm"],
+      points: ["Bateria LiFePO4 15,4 kWh", "Zasięg do 150 km", "Silnik 30 kW, 110 Nm"],
     },
     {
       id: "cargo",
@@ -411,10 +422,15 @@ export const modelVersions: Record<"baw-212" | "baw-light-truck" | "baw-mini-tru
       price: { model: "Mini Truck EV", version: "Cargo" },
       img: "/cutouts/kafelki/mini-cargo.webp",
       lead: "Druga wersja zabudowy Mini Trucka, z tym samym napędem elektrycznym.",
-      points: ["Bateria LiFePO4 15,4 kWh", "Zasięg min. 150 km", "Silnik 30 kW, 110 Nm"],
+      points: ["Bateria LiFePO4 15,4 kWh", "Zasięg do 150 km", "Silnik 30 kW, 110 Nm"],
     },
   ],
 };
+
+/** Versions on the site: the ones switched off in src/lib/features.ts are left out everywhere, sitemap included. */
+export const modelVersions = Object.fromEntries(
+  Object.entries(allModelVersions).map(([m, vs]) => [m, vs.filter((v) => !v.hidden)]),
+) as typeof allModelVersions;
 
 export type VersionModel = keyof typeof modelVersions;
 
@@ -435,7 +451,7 @@ export const company = {
   street: "Łódzka 114",
   city: "95-054 Ksawerów",
   note: "3 km od Port Łódź / IKEA",
-  email: "biuro@bawautomotive.com.pl",
+  email: "biuro@bawautomotive.pl",
   nip: "8792748220",
   regon: "525341298",
 };
@@ -517,7 +533,7 @@ export const models = [
       "Konstrukcja oparta na ramie, ładowność 1785 kg",
       "Przestronna kabina, wygodne fotele i szerokie pole widzenia",
       '7" wielofunkcyjny ekran dotykowy i elektroniczny panel wskaźników LCD',
-      "Przednie hamulce tarczowe, tylne bębnowe",
+      "Hamulce: przednie tarczowe wentylowane, tylne bębnowe",
       "Wersja Light Truck Cargo z zabudową Niewiadów",
     ],
     specs: [
@@ -537,6 +553,7 @@ export const models = [
       { label: "Skrzynia biegów", value: "manualna, 5 biegów" },
       { label: "Napęd", value: "na tylną oś" },
       { label: "Zawieszenie przód i tył", value: "zależne, na resorach piórowych" },
+      { label: "Hamulce", value: "przednie tarczowe wentylowane, tylne bębnowe" },
       { label: "Opony", value: "185 R14 LT" },
       { label: "Skrzynia otwarta (dł. × szer. × wys.)", value: "3700 × 1770 × 395 mm" },
       { label: "Skrzynia wywrotki (dł. × szer. × wys.)", value: "3730 × 1850 × 400 mm" },
@@ -585,7 +602,7 @@ export const models = [
     ],
     specs: [
       { label: "Bateria", value: "LiFePO4, 15,4 kWh, szczelność IP67" },
-      { label: "Zasięg", value: "min. 150 km" },
+      { label: "Zasięg", value: "do 150 km" },
       { label: "Moc silnika", value: "30 kW" },
       { label: "Maksymalny moment obrotowy", value: "110 Nm" },
       { label: "Prędkość maksymalna", value: "71 km/h" },
@@ -612,7 +629,7 @@ export const models = [
       },
       {
         q: "Jaki zasięg ma elektryczny BAW Mini Truck?",
-        a: "Mini Truck ma baterię LiFePO4 o pojemności 15,4 kWh i zasięg co najmniej 150 km, co wystarcza na typowy dzień dostaw w mieście.",
+        a: "Mini Truck ma baterię LiFePO4 o pojemności 15,4 kWh i zasięg do 150 km, co wystarcza na typowy dzień dostaw w mieście.",
       },
       {
         q: "Czy na BAW Mini Truck można dostać dopłatę NaszEauto?",

@@ -21,7 +21,7 @@ export default function Range() {
           className="mt-5 max-w-[16ch] font-display text-[clamp(30px,4.2vw,60px)] leading-[1.02] font-extrabold tracking-tight"
         />
 
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className={`mt-14 grid gap-4 ${range212.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
           {range212.map((v, i) => (
             <motion.div
               key={v.name}
