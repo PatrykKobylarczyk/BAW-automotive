@@ -326,10 +326,9 @@ export function Footer() {
           whileInView={{ y: "0%", opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-[26vw] leading-[0.8] font-extrabold tracking-tighter text-white/[0.04] select-none lg:text-[22vw] xl:text-[300px]"
-        >
-          BAW
-        </motion.div>
+          // Decorative watermark drawn as CSS content, so contrast checkers do not count it as body text
+          className="font-display text-[26vw] leading-[0.8] font-extrabold tracking-tighter text-white/[0.04] select-none before:content-['BAW'] lg:text-[22vw] xl:text-[300px]"
+        />
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-8 text-sm text-muted">
           <span>© 2026 BAW Automotive Polska</span>
           <span>

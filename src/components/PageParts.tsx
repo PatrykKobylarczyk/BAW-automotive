@@ -99,7 +99,7 @@ export function PageHeader({
 export function Prose({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`max-w-[72ch] space-y-5 text-white/80 [&_a]:text-brand [&_a]:underline-offset-4 hover:[&_a]:underline [&_h2]:mt-14 [&_h2]:mb-4 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h3]:mt-8 [&_h3]:font-semibold [&_h3]:text-white [&_li]:pl-1 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 ${className}`}
+      className={`max-w-[72ch] space-y-5 text-white/80 [&_a]:text-brand-text [&_a]:underline-offset-4 hover:[&_a]:underline [&_h2]:mt-14 [&_h2]:mb-4 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h3]:mt-8 [&_h3]:font-semibold [&_h3]:text-white [&_li]:pl-1 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 ${className}`}
     >
       {children}
     </div>
@@ -243,7 +243,7 @@ export function ModelCard({
         <div className="absolute inset-x-6 bottom-0 h-1/3 rounded-full bg-brand/25 blur-2xl transition group-hover:bg-brand/40" />
         <Image src={model.image} alt={model.name} fill sizes="(max-width:768px) 100vw, 33vw" className="object-contain" />
       </div>
-      <span className="text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">{model.category}</span>
+      <span className="text-[11px] font-semibold tracking-[0.15em] text-brand-text uppercase">{model.category}</span>
       <H className="mt-2 mb-3 font-display text-2xl font-bold">{model.name}</H>
       <p className="mb-6 text-[15px] text-muted">{model.intro}</p>
       <div className="mt-auto flex items-end justify-between gap-4">

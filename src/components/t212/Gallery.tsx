@@ -116,7 +116,7 @@ export default function Gallery() {
                 role="tab"
                 aria-selected={tab === i}
                 onClick={() => setTab(i)}
-                className={`relative rounded-full px-4 py-2.5 transition-colors md:px-5 ${tab === i ? "text-lime" : "text-deep/60 hover:text-deep"}`}
+                className={`relative rounded-full px-4 py-2.5 transition-colors md:px-5 ${tab === i ? "text-lime" : "text-deep/75 hover:text-deep"}`}
               >
                 {tab === i && <motion.span layoutId="gallery-tab" className="absolute inset-0 rounded-full bg-deep" />}
                 <span className="relative">{t.name}</span>

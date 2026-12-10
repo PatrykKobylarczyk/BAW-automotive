@@ -238,14 +238,14 @@ export default function Lineup() {
         <Reveal delay={0.1}>
           <div role="tablist" aria-label="Pokaż modele" className="grid grid-cols-2 gap-2.5 md:grid-cols-[auto_1fr_1fr_1fr] md:gap-3">
             <FilterTab selected={filter === "all"} onClick={() => pickFilter("all")}>
-              <span className="text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">Wszystkie</span>
+              <span className="text-[11px] font-semibold tracking-[0.15em] text-brand-text uppercase">Wszystkie</span>
               <span className="mt-1 block font-display text-lg font-bold whitespace-nowrap">
                 {priceList.length} wersji
               </span>
             </FilterTab>
             {models.map((m) => (
               <FilterTab key={m.slug} selected={filter === m.slug} onClick={() => pickFilter(m.slug)}>
-                <span className="block truncate text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">{m.category}</span>
+                <span className="block truncate text-[11px] font-semibold tracking-[0.15em] text-brand-text uppercase">{m.category}</span>
                 <span className="mt-1 flex flex-col gap-0.5 md:flex-row md:items-baseline md:justify-between md:gap-4">
                   <span className="font-display text-lg font-bold whitespace-nowrap">{m.short}</span>
                   <span className="text-[13px] whitespace-nowrap text-muted">od {zl(m.priceFrom)} zł</span>
@@ -430,7 +430,7 @@ export default function Lineup() {
             aria-live="polite"
           >
             <div>
-              <span className="text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">{activeModel.category}</span>
+              <span className="text-[11px] font-semibold tracking-[0.15em] text-brand-text uppercase">{activeModel.category}</span>
               <h3 className="mt-1.5 font-display text-2xl leading-tight font-bold">
                 {activeModel.short} <span className="text-white/60">{active.label}</span>
               </h3>
@@ -484,7 +484,7 @@ export default function Lineup() {
                   aria-label={`Ceny ${m.short}`}
                   className={`bg-ink-2 p-5 transition-opacity duration-500 md:p-7 ${dim ? "opacity-35 hover:opacity-80" : ""}`}
                 >
-                  <span className="text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">{m.category}</span>
+                  <span className="text-[11px] font-semibold tracking-[0.15em] text-brand-text uppercase">{m.category}</span>
                   <h4 className="mt-1 font-display text-lg font-bold">
                     <Link href={modelHref(m.slug)} className="transition hover:text-brand-hover">
                       {m.short}

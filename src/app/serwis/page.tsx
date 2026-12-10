@@ -39,7 +39,7 @@ export default function Page() {
         <DealerMap />
         <p className="mt-10 text-white/75">
           Prowadzisz salon lub serwis?{" "}
-          <Link href="/zostan-dealerem" className="text-brand underline-offset-4 hover:underline">
+          <Link href="/zostan-dealerem" className="text-brand-text underline-offset-4 hover:underline">
             Zostań dealerem BAW
           </Link>
           .

@@ -302,7 +302,7 @@ export default function ModelGallery({ title, alt, images, fit = "cover" }: Prop
                       on ? "border-ink bg-ink text-white" : "border-ink/15 text-ink/70 hover:border-ink/40 hover:text-ink"
                     }`}
                   >
-                    {t ?? "Wszystkie"} <span className="ml-1 opacity-50">{n}</span>
+                    {t ?? "Wszystkie"} <span className="ml-1 opacity-90">{n}</span>
                   </button>
                 );
               })}
