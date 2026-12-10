@@ -461,8 +461,8 @@ export const company = {
   phone: "669 811 811",
   /** For tel: links and structured data */
   phoneIntl: "+48669811811",
-  /** Showroom hours from the importer (Dec 2026). Days were not given: assumed Monday–Friday. */
-  hours: "pon.–pt. 9:00–17:00",
+  /** Showroom hours from the importer (Dec 2026) */
+  hours: "pon.–pt. 9:00–17:00, sob. 9:00–14:00",
   nip: "8792748220",
   regon: "525341298",
 };

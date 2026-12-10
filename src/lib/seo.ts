@@ -195,6 +195,7 @@ export const organizationLd = {
       opens: "09:00",
       closes: "17:00",
     },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "14:00" },
   ],
   contactPoint: {
     "@type": "ContactPoint",
