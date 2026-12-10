@@ -4,6 +4,19 @@ import { fin, SHOW_FINANCING, SHOW_MAVERO } from "./features";
 // The hero film is only 854×480: swap in a 1080p or 4K master when the importer has one.
 export const media = {
   heroVideo: "/media/hero-212.mp4",
+  /**
+   * Hero film in the order the browser should try it (first playable match wins). Phones get a 360×480 centre crop
+   * at 24 fps (they show only the middle of the frame anyway): about 0.8 MB instead of 6.2 MB. AV1 WebM first,
+   * H.264 MP4 for browsers without AV1. Browsers that ignore `media` take the first desktop source.
+   */
+  heroSources: [
+    { src: "/media/hero-212.webm", type: 'video/webm; codecs="av01.0.04M.08"', media: "(min-width: 768px)" },
+    { src: "/media/hero-212.mp4", type: "video/mp4", media: "(min-width: 768px)" },
+    { src: "/media/hero-212-mobile.webm", type: 'video/webm; codecs="av01.0.04M.08"' },
+    { src: "/media/hero-212-mobile.mp4", type: "video/mp4" },
+  ],
+  /** First frame of the film (21 kB), so the poster turns into the film without a jump */
+  heroFirstFrame: "/media/hero-212-poster.webp",
   heroPoster: "/media/212-teren.webp",
   offroad: "/media/212-teren.webp",
   dealerBg: "/media/dealer-tlo.webp",

@@ -22,15 +22,18 @@ export default function Hero() {
       <motion.div style={{ y: videoY, scale: videoScale }} className="absolute inset-0">
         <video
           className="size-full object-cover"
-          src={media.heroVideo}
-          poster={media.heroPoster}
+          poster={media.heroFirstFrame}
           data-intro-wait
           preload="auto"
           autoPlay
           muted
           loop
           playsInline
-        />
+        >
+          {media.heroSources.map((s) => (
+            <source key={s.src} {...s} />
+          ))}
+        </video>
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/10 to-ink" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-transparent to-transparent" />
@@ -52,9 +55,11 @@ export default function Hero() {
           text="Moc w każdej klasie. Niezawodność w każdej trasie."
           className={`mt-5 mb-8 max-w-[17ch] ${pageTitle}`}
         />
+        {/* Visible from the first paint (only slides in): this paragraph is the page's LCP element on phones, and
+            text hidden with opacity 0 until JavaScript runs counted as painted only seconds later. */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={ready ? { opacity: 1, y: 0 } : undefined}
+          initial={{ y: 20 }}
+          animate={ready ? { y: 0 } : undefined}
           transition={{ delay: 1.1, duration: 1, ease: [0.16, 1, 0.3, 1] }}
           className="mb-10 max-w-[52ch] text-[clamp(16px,1.35vw,19px)] text-white/80"
         >
