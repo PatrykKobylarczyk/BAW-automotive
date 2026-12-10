@@ -435,7 +435,7 @@ export const company = {
   street: "Łódzka 114",
   city: "95-054 Ksawerów",
   note: "3 km od Port Łódź / IKEA",
-  email: "biuro@bawautomotive.com.pl",
+  email: "biuro@bawautomotive.pl",
   nip: "8792748220",
   regon: "525341298",
 };
