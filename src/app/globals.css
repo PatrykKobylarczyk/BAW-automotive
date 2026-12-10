@@ -8,6 +8,8 @@
   --color-brand: #901d3a;
   --color-brand-dark: #901d3a;
   --color-brand-hover: #a52a4a;
+  /* Brand red lightened for small text on the dark background (5.3:1 on ink-2, WCAG AA); the logo and buttons keep --color-brand */
+  --color-brand-text: #df5e7e;
   /* Tech Gray, BAW CI: Pantone Gray 8 C */
   --color-tech-gray: #848484;
   --color-muted: #9aa0ab;

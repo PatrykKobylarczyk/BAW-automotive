@@ -82,7 +82,7 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
   return (
     <span
       className={`inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] ${
-        light ? "text-white" : "text-brand"
+        light ? "text-white" : "text-brand-text"
       }`}
     >
       <span className={`h-0.5 w-7 ${light ? "bg-white" : "bg-brand"}`} />
@@ -152,7 +152,7 @@ export function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   return (
     <>
       <span ref={ref}>0</span>
-      <span className="text-brand">{suffix}</span>
+      <span className="text-brand-text">{suffix}</span>
     </>
   );
 }

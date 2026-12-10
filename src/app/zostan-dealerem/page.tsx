@@ -43,7 +43,7 @@ export default function Page() {
         <div className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2">
           {benefits.map((b, i) => (
             <div key={b.title} className="bg-ink-2 p-8 md:p-10">
-              <span className="font-display text-sm text-brand">0{i + 1}</span>
+              <span className="font-display text-sm text-brand-text">0{i + 1}</span>
               <h3 className="mt-2 mb-3 text-xl font-semibold">{b.title}</h3>
               <p className="text-muted">{b.text}</p>
             </div>
@@ -68,7 +68,7 @@ export default function Page() {
             <p>Wypełnij formularz, a skontaktujemy się z Tobą, aby omówić warunki współpracy dealerskiej w Twoim regionie.</p>
             <p>
               Możesz też napisać bezpośrednio na{" "}
-              <a href={`mailto:${company.email}`} className="text-brand underline-offset-4 hover:underline">
+              <a href={`mailto:${company.email}`} className="text-brand-text underline-offset-4 hover:underline">
                 {company.email}
               </a>
               .

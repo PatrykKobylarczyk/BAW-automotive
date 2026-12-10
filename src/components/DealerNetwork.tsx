@@ -69,7 +69,7 @@ function GrowingMap({ activeId, onSelect }: { activeId?: string; onSelect: (id: 
                 <span className="size-2.5 rounded-full bg-brand" />
                 <b className="tabular-nums">{openShown}</b> działa
               </span>
-              <span className={`inline-flex items-center gap-2 transition-opacity duration-500 ${soonShown ? "opacity-100" : "opacity-30"}`}>
+              <span className={`inline-flex items-center gap-2 transition-opacity duration-500 ${soonShown ? "opacity-100" : "opacity-60"}`}>
                 <span className="size-2.5 rounded-full bg-soon" />
                 <b className="text-soon tabular-nums">{soonShown}</b> otwarcie wkrótce
               </span>
@@ -120,7 +120,7 @@ function OpenCard({ d, on, distance }: { d: Dealer; on: boolean; distance?: numb
       className={`scroll-mt-28 rounded-3xl border p-6 transition-colors ${on ? "border-brand bg-brand-dark/25" : "border-white/10 bg-ink"}`}
     >
       <div className="flex items-start justify-between gap-4">
-        <span className="text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">
+        <span className="text-[11px] font-semibold tracking-[0.15em] text-brand-text uppercase">
           {d.kind} · {cityName(d)}
         </span>
         {distance !== undefined && (

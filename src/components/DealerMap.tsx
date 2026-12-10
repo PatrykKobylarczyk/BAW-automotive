@@ -43,7 +43,7 @@ function DealerCard({ d }: { d: Dealer }) {
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       className="rounded-3xl border border-white/10 bg-ink p-7"
     >
-      <span className="text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">
+      <span className="text-[11px] font-semibold tracking-[0.15em] text-brand-text uppercase">
         {d.kind} · {d.region}
       </span>
       <h3 className="mt-2 mb-4 font-display text-2xl font-bold">{d.name}</h3>

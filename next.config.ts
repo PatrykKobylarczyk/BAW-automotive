@@ -33,6 +33,8 @@ const legacyRedirects: [string, string][] = [
 
 const nextConfig: NextConfig = {
   images: {
+    // AVIF first (about 20–30% smaller than WebP at the same quality), WebP for browsers without it
+    formats: ["image/avif", "image/webp"],
     qualities: [75, 90],
   },
   async redirects() {
