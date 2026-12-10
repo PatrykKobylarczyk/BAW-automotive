@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowRight, Mail, MapPin } from "lucide-react";
 import { useRef, type MouseEvent, type ReactNode } from "react";
-import { company, grossOf, media, models, nav, netOf, priceList } from "@/lib/content";
+import { company, grossOf, media, modelHref, models, nav, netOf, priceList } from "@/lib/content";
 import { LeadForm } from "./LeadForm";
 import { Logo } from "./Navbar";
 import { pageTitle, pageTop } from "@/lib/styles";
@@ -260,7 +260,7 @@ const footerColumns = [
     links: models.map((m) => ({
       // Cargo versions have no page of their own; they live on the base model's page
       label: m.slug === "baw-212" ? m.name : `${m.name} i Cargo`,
-      href: `/modele/${m.slug}`,
+      href: modelHref(m.slug),
     })),
   },
   {

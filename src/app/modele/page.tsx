@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/Closing";
 import { JsonLd, ModelCard, PageHeader } from "@/components/PageParts";
-import { models } from "@/lib/content";
+import { modelHref, models } from "@/lib/content";
 import { pageMetadata, url } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("models");
@@ -13,7 +13,7 @@ export default function Page() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          itemListElement: models.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.name, url: url(`/modele/${m.slug}`) })),
+          itemListElement: models.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.name, url: url(modelHref(m.slug)) })),
         }}
       />
       <PageHeader

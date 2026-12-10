@@ -1,5 +1,5 @@
 import type { Metadata, MetadataRoute } from "next";
-import { company, dealers, media } from "./content";
+import { company, dealers, media, modelHref } from "./content";
 import { fin } from "./features";
 
 /** Production domain. Set NEXT_PUBLIC_SITE_URL in Vercel once the final domain is known. */
@@ -13,13 +13,15 @@ export const SITE_NAME = "BAW Automotive Polska";
  */
 export const INDEXABLE = Boolean(process.env.NEXT_PUBLIC_SITE_URL) && (process.env.VERCEL_ENV ?? "production") === "production";
 
-type PageSeo = {
+export type PageSeo = {
   path: string;
   /** Breadcrumb / link label */
   label: string;
   title: string;
   description: string;
   image?: string;
+  /** Set when another page is the one search engines should show: canonical, breadcrumbs, left out of the sitemap. */
+  canonical?: string;
   changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
   priority: number;
 };
@@ -47,9 +49,11 @@ export const pages = {
   "baw-212": {
     path: "/modele/baw-212",
     label: "BAW 212 T01",
-    title: "BAW 212 T01 — terenowy SUV 4x4 od 174 500 zł",
+    title: "BAW 212 — wersje, dane techniczne i pytania",
     description:
       "BAW 212 T01: napęd 4WD, blokady dyferencjałów, turbodiesel 2.0 170 KM i brodzenie do 850 mm. Cena od 174 500 zł brutto. Umów jazdę próbną u importera.",
+    // /212 is the 212's main page; this one is the detailed spec page and points search engines there.
+    canonical: "/212",
     changeFrequency: "monthly",
     priority: 0.9,
   },
@@ -65,12 +69,12 @@ export const pages = {
   },
   "212": {
     path: "/212",
-    label: "212",
-    title: "212 T01 — terenowy SUV 4x4 od 1965 roku",
+    label: "BAW 212",
+    title: "BAW 212 T01 — terenowy SUV 4x4 od 174 500 zł",
     description:
-      "212 T01: rama, sztywne mosty, reduktor i trzy blokady dyferencjałów. Turbodiesel 170 KM, brodzenie do 850 mm. Od 174 500 zł brutto. Umów jazdę próbną.",
-    changeFrequency: "monthly",
-    priority: 0.9,
+      "BAW 212 T01: rama, sztywne mosty, reduktor i trzy blokady dyferencjałów. Turbodiesel 170 KM, brodzenie do 850 mm. Od 174 500 zł brutto. Umów jazdę próbną.",
+    changeFrequency: "weekly",
+    priority: 1,
   },
   "baw-light-truck": {
     path: "/modele/baw-light-truck",
@@ -138,6 +142,12 @@ export const pages = {
 
 export type PageKey = keyof typeof pages;
 
+/** The address search engines should show for a page: its own, or the one it defers to. */
+export const canonicalOf = (key: PageKey): string => {
+  const p: PageSeo = pages[key];
+  return p.canonical ?? p.path;
+};
+
 export const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
 
 export function pageMetadata(key: PageKey, image?: string): Metadata {
@@ -145,12 +155,12 @@ export function pageMetadata(key: PageKey, image?: string): Metadata {
   return {
     title: key === "home" ? { absolute: p.title } : p.title,
     description: p.description,
-    alternates: { canonical: p.path },
+    alternates: { canonical: canonicalOf(key) },
     openGraph: {
       type: "website",
       locale: "pl_PL",
       siteName: SITE_NAME,
-      url: p.path,
+      url: canonicalOf(key),
       title: p.title,
       description: p.description,
       images: [{ url: image ?? media.heroPoster }],
@@ -165,7 +175,7 @@ export function trail(key: PageKey, extra?: Crumb) {
   const keys: PageKey[] = ["home"];
   if (key.startsWith("baw-")) keys.push("models");
   if (key !== "home") keys.push(key);
-  const crumbs = keys.map((k) => ({ label: pages[k].label, path: pages[k].path }));
+  const crumbs = keys.map((k) => ({ label: pages[k].label, path: canonicalOf(k) }));
   return extra ? [...crumbs, extra] : crumbs;
 }
 
@@ -255,12 +265,12 @@ export function productLd(m: { slug: string; name: string; intro: string; image:
     category: m.category,
     fuelType: m.fuel,
     brand: { "@type": "Brand", name: "BAW" },
-    url: url(`/modele/${m.slug}`),
+    url: url(modelHref(m.slug)),
     offers: {
       "@type": "Offer",
       price: m.priceFrom,
       priceCurrency: "PLN",
-      url: url(`/modele/${m.slug}`),
+      url: url(modelHref(m.slug)),
       seller: { "@id": `${SITE_URL}/#organizacja` },
     },
   };

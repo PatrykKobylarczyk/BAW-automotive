@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/rea
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Hand } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { grossOf, lineup, lineupSpecs, models, netOf, priceList, versionOf } from "@/lib/content";
+import { grossOf, lineup, lineupSpecs, modelHref, models, netOf, priceList, versionOf } from "@/lib/content";
 import { Eyebrow, MagneticButton, Reveal, SplitText } from "./ui";
 import { fin } from "@/lib/features";
 
@@ -31,7 +31,7 @@ const groupOf = (r: Row): Group =>
 
 const rowsOf = (v: Vehicle) => priceList.filter((r) => r.img === v.img && v.versions.includes(r.version));
 /** Page of the vehicle's version, or of its model when the version has none */
-const hrefOf = (v: Vehicle) => versionOf(rowsOf(v)[0])?.href ?? `/modele/${v.group}`;
+const hrefOf = (v: Vehicle) => versionOf(rowsOf(v)[0])?.href ?? modelHref(v.group);
 
 /** The vehicle's photo cropped to its outline, so it fills the box it is given */
 function VehicleImage({ v, sizes }: { v: Vehicle; sizes: string }) {
@@ -486,7 +486,7 @@ export default function Lineup() {
                 >
                   <span className="text-[11px] font-semibold tracking-[0.15em] text-brand uppercase">{m.category}</span>
                   <h4 className="mt-1 font-display text-lg font-bold">
-                    <Link href={`/modele/${m.slug}`} className="transition hover:text-brand-hover">
+                    <Link href={modelHref(m.slug)} className="transition hover:text-brand-hover">
                       {m.short}
                     </Link>
                   </h4>

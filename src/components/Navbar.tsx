@@ -5,7 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { models, nav } from "@/lib/content";
+import { modelHref, models, nav } from "@/lib/content";
 import { BawLogo } from "./BawLogo";
 
 export function Logo() {
@@ -120,7 +120,7 @@ export default function Navbar() {
                       {models.map((m) => (
                         <Link
                           key={m.slug}
-                          href={`/modele/${m.slug}`}
+                          href={modelHref(m.slug)}
                           onClick={() => setOpen(false)}
                           className="text-lg text-white/80"
                         >
