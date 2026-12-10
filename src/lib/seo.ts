@@ -1,5 +1,6 @@
 import type { Metadata, MetadataRoute } from "next";
 import { company, media } from "./content";
+import { fin } from "./features";
 
 /** Production domain. Set NEXT_PUBLIC_SITE_URL in Vercel once the final domain is known. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://bawautomotive.pl").replace(/\/$/, "");
@@ -29,7 +30,8 @@ export const pages = {
     label: "Strona główna",
     title: "BAW Automotive Polska — oficjalny importer samochodów BAW",
     description:
-      "BAW 212 T01, elektryczny Mini Truck i Light Truck. Oficjalny importer i dealer samochodów BAW w Polsce. Ceny, jazdy próbne i leasing dla firm.",
+      "BAW 212 T01, elektryczny Mini Truck i Light Truck. Oficjalny importer i dealer samochodów BAW w Polsce. " +
+      fin("Ceny, jazdy próbne i leasing dla firm.", "Ceny i jazdy próbne."),
     changeFrequency: "weekly",
     priority: 1,
   },
@@ -56,7 +58,8 @@ export const pages = {
     label: "BAW Mini Truck",
     title: "Elektryczny BAW Mini Truck od 64 900 zł",
     description:
-      "Elektryczny BAW Mini Truck do miejskiej logistyki i dostaw ostatniej mili. Wersje Box i Cargo, cena od 64 900 zł brutto. Zapytaj o leasing.",
+      "Elektryczny BAW Mini Truck do miejskiej logistyki i dostaw ostatniej mili. Wersje Box i Cargo, cena od 64 900 zł brutto." +
+      fin(" Zapytaj o leasing.", ""),
     changeFrequency: "monthly",
     priority: 0.9,
   },
@@ -83,7 +86,8 @@ export const pages = {
     label: "Cennik",
     title: "Cennik samochodów BAW 2026 — ceny brutto i netto",
     description:
-      "Aktualne ceny samochodów BAW w Polsce: 212 T01, Light Truck, Light Truck Cargo, Mini Truck i Mini Truck Cargo. Ceny brutto i netto, leasing dla firm.",
+      "Aktualne ceny samochodów BAW w Polsce: 212 T01, Light Truck, Light Truck Cargo, Mini Truck i Mini Truck Cargo. Ceny brutto i netto" +
+      fin(", leasing dla firm.", " dla firm."),
     changeFrequency: "weekly",
     priority: 0.8,
   },

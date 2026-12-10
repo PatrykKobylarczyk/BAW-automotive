@@ -9,6 +9,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { grossOf, lineup, lineupSpecs, models, netOf, priceList, versionOf } from "@/lib/content";
 import { Eyebrow, MagneticButton, Reveal, SplitText } from "./ui";
+import { fin } from "@/lib/features";
 
 type Group = (typeof lineup)[number]["group"];
 type Filter = Group | "all";
@@ -525,7 +526,7 @@ export default function Lineup() {
             href="/cennik"
             className="group mt-6 inline-flex items-center gap-2 font-semibold text-white/85 transition hover:text-white"
           >
-            Pełny cennik i finansowanie
+            {fin("Pełny cennik i finansowanie", "Pełny cennik")}
             <ArrowRight className="size-4 text-brand transition group-hover:translate-x-1" />
           </Link>
         </div>
