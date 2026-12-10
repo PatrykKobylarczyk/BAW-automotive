@@ -7,10 +7,10 @@ export const media = {
   /**
    * Hero film in the order the browser should try it (first playable match wins). Phones get a 360×480 centre crop
    * at 24 fps (they show only the middle of the frame anyway): about 0.8 MB instead of 6.2 MB. AV1 WebM first,
-   * H.264 MP4 for browsers without AV1. Browsers that ignore `media` take the first desktop source.
+   * H.264 MP4 for browsers without AV1. Larger screens get the H.264 file (3.4 MB): it keeps the fine sand texture
+   * that the smaller AV1 file smoothed out. Browsers that ignore `media` take the first, desktop source.
    */
   heroSources: [
-    { src: "/media/hero-212.webm", type: 'video/webm; codecs="av01.0.04M.08"', media: "(min-width: 768px)" },
     { src: "/media/hero-212.mp4", type: "video/mp4", media: "(min-width: 768px)" },
     { src: "/media/hero-212-mobile.webm", type: 'video/webm; codecs="av01.0.04M.08"' },
     { src: "/media/hero-212-mobile.mp4", type: "video/mp4" },
