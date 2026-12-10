@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowRight, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useRef, type MouseEvent, type ReactNode } from "react";
 import { company, grossOf, media, modelHref, models, nav, netOf, priceList } from "@/lib/content";
 import { LeadForm } from "./LeadForm";
@@ -235,6 +235,14 @@ export function Contact({
                 <div className="text-sm text-muted">{company.note}</div>
               </div>
             </div>
+            <a href={`tel:${company.phoneIntl}`} className="flex gap-4 text-xl font-semibold transition hover:text-brand">
+              <Phone className="mt-1 size-5 shrink-0 text-brand" />
+              {company.phone}
+            </a>
+            <div className="flex gap-4 text-white/80">
+              <Clock className="mt-0.5 size-5 shrink-0 text-brand" />
+              {company.hours}
+            </div>
             <a href={`mailto:${company.email}`} className="flex gap-4 transition hover:text-brand">
               <Mail className="mt-0.5 size-5 shrink-0 text-brand" />
               {company.email}
@@ -287,7 +295,11 @@ export function Footer() {
           <p className="mt-5 max-w-[34ch] text-sm text-muted">
             Oficjalny importer samochodów BAW w Polsce. {company.name}, {company.street}, {company.city}.
           </p>
-          <a href={`mailto:${company.email}`} className="mt-4 inline-block text-sm text-white/80 transition hover:text-brand">
+          <a href={`tel:${company.phoneIntl}`} className="mt-4 block text-sm font-semibold text-white transition hover:text-brand">
+            tel. {company.phone}
+          </a>
+          <p className="mt-1 text-sm text-muted">{company.hours}</p>
+          <a href={`mailto:${company.email}`} className="mt-1 inline-block text-sm text-white/80 transition hover:text-brand">
             {company.email}
           </a>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Loader2, Mail, MapPin, Send } from "lucide-react";
+import { Check, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import { sendLead, type LeadState } from "@/app/actions";
@@ -97,6 +97,12 @@ export function TestDrive() {
                 <div className="text-deep/65">{company.note}</div>
               </div>
             </div>
+            <a href={`tel:${company.phoneIntl}`} className="flex gap-4 text-lg font-semibold underline-offset-4 hover:underline">
+              <Phone className="mt-1 size-5 shrink-0" />
+              <span>
+                {company.phone} <span className="text-sm font-normal text-deep/65">· {company.hours}</span>
+              </span>
+            </a>
             <div className="flex gap-4">
               <Mail className="mt-0.5 size-5 shrink-0" />
               <span className="select-all">{company.email}</span>

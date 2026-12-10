@@ -1,11 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { modelHref, models, nav } from "@/lib/content";
+import { company, modelHref, models, nav } from "@/lib/content";
 import { BawLogo } from "./BawLogo";
 
 export function Logo() {
@@ -70,15 +70,26 @@ export default function Navbar() {
               </Link>
             ))}
           </nav>
-          <Link
-            href="/kontakt"
-            className="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-semibold transition hover:bg-brand-hover lg:inline-block"
-          >
-            Jazda próbna
-          </Link>
-          <button onClick={() => setOpen(true)} className="p-2 lg:hidden" aria-label="Otwórz menu">
-            <Menu />
-          </button>
+          <div className="hidden items-center gap-6 lg:flex">
+            <a
+              href={`tel:${company.phoneIntl}`}
+              className="hidden items-center gap-2 text-sm font-semibold text-white/85 transition hover:text-white xl:inline-flex"
+            >
+              <Phone className="size-4 text-brand" />
+              {company.phone}
+            </a>
+            <Link href="/kontakt" className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold transition hover:bg-brand-hover">
+              Jazda próbna
+            </Link>
+          </div>
+          <div className="flex items-center gap-1 lg:hidden">
+            <a href={`tel:${company.phoneIntl}`} className="p-2" aria-label={`Zadzwoń: ${company.phone}`}>
+              <Phone className="size-5" />
+            </a>
+            <button onClick={() => setOpen(true)} className="p-2" aria-label="Otwórz menu">
+              <Menu />
+            </button>
+          </div>
         </div>
         <motion.div style={{ scaleX: progress }} className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-brand" />
       </motion.header>
@@ -132,6 +143,11 @@ export default function Navbar() {
                 </motion.div>
               ))}
             </nav>
+            <a href={`tel:${company.phoneIntl}`} className="mt-auto flex items-center gap-3 pt-8 text-xl font-semibold">
+              <Phone className="size-5" />
+              {company.phone}
+              <span className="text-sm font-normal text-white/70">{company.hours}</span>
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

@@ -126,7 +126,7 @@ export const pages = {
     path: "/kontakt",
     label: "Kontakt",
     title: "Kontakt z importerem BAW — Ksawerów k. Łodzi",
-    description: `Skontaktuj się z oficjalnym importerem BAW: ${company.street}, ${company.city}, ${company.email}. Jazdy próbne, oferty dla firm, współpraca.`,
+    description: `Skontaktuj się z oficjalnym importerem BAW: tel. ${company.phone}, ${company.hours}, ${company.street}, ${company.city}. Jazdy próbne, oferty dla firm, współpraca.`,
     changeFrequency: "yearly",
     priority: 0.7,
   },
@@ -187,6 +187,23 @@ export const organizationLd = {
   legalName: company.name,
   url: SITE_URL,
   email: company.email,
+  telephone: company.phoneIntl,
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "17:00",
+    },
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: company.phoneIntl,
+    email: company.email,
+    contactType: "sales",
+    areaServed: "PL",
+    availableLanguage: "pl",
+  },
   taxID: company.nip,
   brand: { "@type": "Brand", name: "BAW" },
   address: {

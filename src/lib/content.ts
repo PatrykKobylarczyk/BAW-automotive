@@ -458,6 +458,11 @@ export const company = {
   city: "95-054 Ksawerów",
   note: "3 km od Port Łódź / IKEA",
   email: "biuro@bawautomotive.pl",
+  phone: "669 811 811",
+  /** For tel: links and structured data */
+  phoneIntl: "+48669811811",
+  /** Showroom hours from the importer (Dec 2026). Days were not given: assumed Monday–Friday. */
+  hours: "pon.–pt. 9:00–17:00",
   nip: "8792748220",
   regon: "525341298",
 };
@@ -691,6 +696,7 @@ export const dealers: Dealer[] = [
     region: "łódzkie",
     lat: 51.6826,
     lng: 19.4012,
+    phone: company.phone,
     email: company.email,
     url: "/kontakt",
   },
