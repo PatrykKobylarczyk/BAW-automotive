@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Archivo, Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import { Footer } from "@/components/Closing";
@@ -40,6 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Footer />
         </SmoothScroll>
+        {/* Cookieless traffic and Core Web Vitals stats; switch both on in the Vercel project (Analytics, Speed Insights) */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

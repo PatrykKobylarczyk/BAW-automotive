@@ -1,5 +1,5 @@
 import type { Metadata, MetadataRoute } from "next";
-import { company, media } from "./content";
+import { company, dealers, media } from "./content";
 import { fin } from "./features";
 
 /** Production domain. Set NEXT_PUBLIC_SITE_URL in Vercel once the final domain is known. */
@@ -186,8 +186,51 @@ export const organizationLd = {
     addressLocality: company.city.split(" ").slice(1).join(" "),
     addressCountry: "PL",
   },
+  geo: { "@type": "GeoCoordinates", latitude: 51.6826, longitude: 19.4012 },
+  logo: `${SITE_URL}/baw-logo.svg`,
+  image: `${SITE_URL}${media.heroPoster}`,
   areaServed: "PL",
 };
+
+/**
+ * Open dealers with a known street address, as AutoDealer entries tied to the importer (/serwis).
+ * Helps Google connect each salon's address and phone with the BAW brand (local search, "BAW Konin" etc.).
+ */
+export function dealersLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Salony BAW w Polsce",
+    itemListElement: dealers
+      .filter((d) => d.street && !d.comingSoon && d.kind !== "Importer")
+      .map((d, i) => {
+        const [postalCode, ...town] = d.city.split(" ");
+        const phone = Array.isArray(d.phone) ? d.phone[0] : d.phone;
+        return {
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "AutoDealer",
+            name: d.name,
+            brand: { "@type": "Brand", name: "BAW" },
+            parentOrganization: { "@id": `${SITE_URL}/#organizacja` },
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: d.street!.replace(/^ul\. /, ""),
+              postalCode,
+              addressLocality: town.join(" "),
+              addressRegion: d.region,
+              addressCountry: "PL",
+            },
+            geo: { "@type": "GeoCoordinates", latitude: d.lat, longitude: d.lng },
+            ...(phone && { telephone: `+48 ${phone}` }),
+            ...(d.email && { email: d.email }),
+            ...(d.url?.startsWith("http") && { url: d.url }),
+          },
+        };
+      }),
+  };
+}
 
 export function breadcrumbLd(key: PageKey, extra?: Crumb) {
   return {

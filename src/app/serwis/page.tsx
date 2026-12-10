@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Contact } from "@/components/Closing";
 import DealerMap from "@/components/DealerMap";
-import { PageHeader, Section } from "@/components/PageParts";
+import { JsonLd, PageHeader, Section } from "@/components/PageParts";
 import { company } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
+import { dealersLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("service");
 
@@ -18,6 +18,7 @@ const services = [
 export default function Page() {
   return (
     <main>
+      <JsonLd data={dealersLd()} />
       <PageHeader
         page="service"
         eyebrow="Dealer / Serwis"
