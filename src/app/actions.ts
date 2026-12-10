@@ -1,5 +1,7 @@
 "use server";
 
+import { Resolver } from "node:dns/promises";
+import { isIP } from "node:net";
 import nodemailer from "nodemailer";
 import { company } from "@/lib/content";
 
@@ -24,6 +26,23 @@ const FIELDS = {
 
 /** Where the lead came from, filled in by the browser: page, referrer and UTM tags of the first visit. */
 const TRACKING = ["page", "landing", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"] as const;
+
+/** Network errors worth another try; anything else (bad password, rejected sender) fails at once. */
+const TRANSIENT = new Set(["EBUSY", "EAI_AGAIN", "ETIMEDOUT", "ECONNRESET", "ECONNECTION", "ESOCKET", "EDNS", "ENOTFOUND"]);
+
+/** IPv4 of the SMTP host from public resolvers, or null to let nodemailer resolve it itself. */
+async function resolveHost(host: string): Promise<string | null> {
+  if (isIP(host)) return host;
+  try {
+    const resolver = new Resolver({ timeout: 3000, tries: 2 });
+    resolver.setServers(["1.1.1.1", "8.8.8.8"]);
+    const [ip] = await resolver.resolve4(host);
+    return ip ?? null;
+  } catch (e) {
+    console.error(`[lead] DNS for ${host} failed: ${(e as { code?: string }).code ?? (e as Error).message}`);
+    return null;
+  }
+}
 
 const clean = (v: FormDataEntryValue | null, max = 2000) =>
   typeof v === "string" ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, max) : "";
@@ -72,7 +91,12 @@ export async function sendLead(_prev: LeadState, form: FormData): Promise<LeadSt
     .map(([l, v]) => `<tr><td style="color:#666;vertical-align:top">${escapeHtml(l)}</td><td>${escapeHtml(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("")}</table>`;
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+  // Values pasted into the Vercel dashboard often carry a stray space or newline
+  const env = (k: string) => process.env[k]?.trim() || undefined;
+  const SMTP_HOST = env("SMTP_HOST");
+  const SMTP_PORT = env("SMTP_PORT");
+  const SMTP_USER = env("SMTP_USER");
+  const SMTP_PASS = process.env.SMTP_PASS;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
     console.error("[lead] SMTP is not configured; lead NOT delivered:\n" + subject + "\n" + text);
     return {
@@ -81,25 +105,42 @@ export async function sendLead(_prev: LeadState, form: FormData): Promise<LeadSt
     };
   }
 
-  try {
-    const port = Number(SMTP_PORT ?? 465);
-    const transport = nodemailer.createTransport({
-      host: SMTP_HOST,
-      port,
-      secure: port === 465,
-      auth: { user: SMTP_USER, pass: SMTP_PASS },
-    });
-    await transport.sendMail({
-      from: { name: "Strona BAW Automotive", address: process.env.LEADS_FROM ?? SMTP_USER },
-      to: process.env.LEADS_TO ?? company.email,
-      ...(emailOk ? { replyTo: { name, address: email } } : {}),
-      subject,
-      text,
-      html,
-    });
-    return { status: "ok" };
-  } catch (e) {
-    console.error("[lead] sending failed", e, "\n" + subject + "\n" + text);
-    return { status: "error", message: `Nie udało się wysłać. Spróbuj ponownie albo napisz na ${company.email}.` };
+  const port = Number(SMTP_PORT ?? 465);
+  const mail = {
+    from: { name: "Strona BAW Automotive", address: env("LEADS_FROM") ?? SMTP_USER },
+    to: env("LEADS_TO") ?? company.email,
+    ...(emailOk ? { replyTo: { name, address: email } } : {}),
+    subject,
+    text,
+    html,
+  };
+
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      // Vercel functions sometimes fail the system lookup (getaddrinfo EBUSY / EAI_AGAIN),
+      // so resolve the host over public DNS ourselves and keep the name for TLS
+      const ip = await resolveHost(SMTP_HOST);
+      const transport = nodemailer.createTransport({
+        host: ip ?? SMTP_HOST,
+        port,
+        secure: port === 465,
+        auth: { user: SMTP_USER, pass: SMTP_PASS },
+        tls: { servername: SMTP_HOST },
+        connectionTimeout: 10_000,
+        greetingTimeout: 10_000,
+        socketTimeout: 15_000,
+      });
+      await transport.sendMail(mail);
+      return { status: "ok" };
+    } catch (e) {
+      lastError = e;
+      const code = (e as { code?: string }).code ?? "";
+      console.error(`[lead] attempt ${attempt} via ${SMTP_HOST}:${port} failed: ${code} ${(e as Error).message}`);
+      if (!TRANSIENT.has(code) && !/getaddrinfo/.test((e as Error).message)) break;
+      if (attempt < 3) await new Promise((r) => setTimeout(r, 500 * attempt));
+    }
   }
+  console.error("[lead] sending failed", lastError, "\n" + subject + "\n" + text);
+  return { status: "error", message: `Nie udało się wysłać. Spróbuj ponownie albo napisz na ${company.email}.` };
 }
