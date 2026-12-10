@@ -9,7 +9,7 @@ import { fin } from "@/lib/features";
 export const metadata: Metadata = pageMetadata("contact");
 
 const topics = [
-  { title: "Jazda próbna", text: "Sprawdź BAW 212 T01 w terenie albo Mini Trucka na miejskiej trasie.", href: "/modele/baw-212" },
+  { title: "Jazda próbna", text: "Sprawdź BAW 212 T01 w terenie albo Mini Trucka na miejskiej trasie.", href: "/212" },
   {
     title: fin("Oferta dla firm i leasing", "Oferta dla firm"),
     text: fin("Ceny brutto i netto wszystkich wersji, finansowanie dla flot.", "Ceny brutto i netto wszystkich wersji, oferta dla flot."),

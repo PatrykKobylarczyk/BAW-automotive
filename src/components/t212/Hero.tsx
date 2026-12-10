@@ -69,6 +69,8 @@ export default function Hero() {
             transition={{ delay: 0.8, duration: 1, ease }}
             className="mt-4 max-w-[16ch] font-display text-[clamp(30px,4.2vw,60px)] leading-[0.98] font-extrabold tracking-tight"
           >
+            {/* Model name for search engines and screen readers; the eyebrow above already shows it on screen */}
+            <span className="sr-only">BAW 212 T01: </span>
             Asfalt jest opcjonalny.
           </motion.h1>
           <motion.div

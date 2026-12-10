@@ -175,7 +175,7 @@ export const lightTruck = {
 };
 
 export const prices = [
-  { name: "212 T01", fuel: "Diesel", gross: "174 500", net: "141 869,92", href: "/modele/baw-212", featured: true },
+  { name: "212 T01", fuel: "Diesel", gross: "174 500", net: "141 869,92", href: "/212", featured: true },
   { name: "212 P01", fuel: "Diesel", gross: "219 000,27", net: "178 049", href: "/modele/baw-212/pick-up" },
   { name: "Light Truck", fuel: "Benzyna", gross: "89 900", net: "73 089,43", href: "/modele/baw-light-truck" },
   { name: "Light Truck Cargo", fuel: "Benzyna · zabudowa Niewiadów", gross: "99 900", net: "81 219,51", href: "/modele/baw-light-truck" },
@@ -206,8 +206,8 @@ export type PriceRow = {
 } & ({ gross: number; net?: never } | { net: number; gross?: never });
 
 const allPrices: PriceRow[] = [
-  { model: "212 T01", version: "SUV", fuel: "Diesel", gross: 174500, href: "/modele/baw-212", img: "/cutouts/kafelki/212-t01-suv.webp", featured: true },
-  { model: "212 P01", version: "Pick-up", fuel: "Diesel", net: 178049, href: "/modele/baw-212", img: "/cutouts/kafelki/212-t01-pickup.webp" },
+  { model: "212 T01", version: "SUV", fuel: "Diesel", gross: 174500, href: "/212", img: "/cutouts/kafelki/212-t01-suv.webp", featured: true },
+  { model: "212 P01", version: "Pick-up", fuel: "Diesel", net: 178049, href: "/212", img: "/cutouts/kafelki/212-t01-pickup.webp" },
   { model: "212 Mavero", version: "SUV", fuel: "Benzyna", gross: 199900, hidden: !SHOW_MAVERO },
   { model: "Light Truck (LT7)", version: "Skrzynia", fuel: "Benzyna", net: 73089, href: "/modele/baw-light-truck", img: "/cutouts/kafelki/lt-skrzynia.webp" },
   { model: "Light Truck (LT7)", version: "Skrzynia komunalna", fuel: "Benzyna", net: 76829, href: "/modele/baw-light-truck", img: "/cutouts/kafelki/lt-komunalna.webp" },
@@ -434,7 +434,13 @@ export const modelVersions = Object.fromEntries(
 
 export type VersionModel = keyof typeof modelVersions;
 
-export const versionHref = (model: VersionModel, v: ModelVersion) => (v.slug ? `/modele/${model}/${v.slug}` : `/modele/${model}`);
+/**
+ * Main page of a model. The 212 lives on its own landing page /212 (the one Google should rank); /modele/baw-212 stays
+ * as the detailed spec page with a canonical pointing to /212.
+ */
+export const modelHref = (slug: string) => (slug === "baw-212" ? "/212" : `/modele/${slug}`);
+
+export const versionHref = (model: VersionModel, v: ModelVersion) => (v.slug ? `/modele/${model}/${v.slug}` : modelHref(model));
 
 /** The version page for a priceList row (by its model and version name), if there is one. */
 export function versionOf(row: { model: string; version: string }) {
@@ -452,6 +458,11 @@ export const company = {
   city: "95-054 Ksawerów",
   note: "3 km od Port Łódź / IKEA",
   email: "biuro@bawautomotive.pl",
+  phone: "669 811 811",
+  /** For tel: links and structured data */
+  phoneIntl: "+48669811811",
+  /** Showroom hours from the importer (Dec 2026) */
+  hours: "pon.–pt. 9:00–17:00, sob. 9:00–14:00",
   nip: "8792748220",
   regon: "525341298",
 };
@@ -685,6 +696,7 @@ export const dealers: Dealer[] = [
     region: "łódzkie",
     lat: 51.6826,
     lng: 19.4012,
+    phone: company.phone,
     email: company.email,
     url: "/kontakt",
   },

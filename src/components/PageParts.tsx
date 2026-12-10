@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, ChevronRight, Plus } from "lucide-react";
 import type { ReactNode } from "react";
-import { models, type Model } from "@/lib/content";
+import { modelHref, models, type Model } from "@/lib/content";
 import { breadcrumbLd, trail, type Crumb, type PageKey } from "@/lib/seo";
 import { pageTitle } from "@/lib/styles";
 import { Eyebrow, Reveal, SplitText } from "./ui";
@@ -229,7 +229,7 @@ export function ModelCard({
 }) {
   return (
     <Link
-      href={`/modele/${model.slug}`}
+      href={modelHref(model.slug)}
       className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-6 transition hover:-translate-y-1 hover:border-brand/60 md:p-8 ${
         featured ? "border-brand/50 bg-brand-dark/25" : "border-white/10 bg-ink-2"
       }`}
