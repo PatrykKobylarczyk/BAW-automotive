@@ -15,7 +15,7 @@ export const renders = {
 };
 
 export const media = {
-  terrainVideo: bawMedia.heroVideo,
+  terrainVideo: bawMedia.heroSources,
   terrainPhoto: bawMedia.offroad,
 };
 

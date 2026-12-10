@@ -34,13 +34,15 @@ export default function Terrain() {
             />
             <video
               className="absolute inset-0 size-full object-cover"
-              src={media.terrainVideo}
               autoPlay
               muted
               loop
               playsInline
-              onError={(e) => e.currentTarget.remove()}
-            />
+            >
+              {media.terrainVideo.map((s) => (
+                <source key={s.src} {...s} />
+              ))}
+            </video>
           </motion.div>
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,29,21,.25),rgba(11,29,21,.85))]" />
         </motion.div>
